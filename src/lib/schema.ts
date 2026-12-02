@@ -71,6 +71,9 @@ INSERT INTO offers (name, description, city, pay_note, verified, source, notes)
     'Nie znaleźliśmy tej agencji w Rejestrze Agencji Zatrudnienia (KRAZ) pod tą nazwą (stan na 02.12.2026). Przed wyjazdem poproś agencję o numer wpisu do KRAZ i sprawdź go na stor.praca.gov.pl.'
   WHERE EXISTS (SELECT 1 FROM offers) AND NOT EXISTS (SELECT 1 FROM offers WHERE name = 'Pflege mit Herzen 24');
 
+UPDATE offers SET description = 'Agencja z Bydgoszczy kierująca opiekunki do pracy w Niemczech (w dokumentach skrót PmH). Uwaga: nie znaleźliśmy jej w rejestrze agencji zatrudnienia KRAZ (stan na 02.12.2026). Przed wyjazdem poproś o numer wpisu do KRAZ.', updated_at = now()
+  WHERE name = 'Pflege mit Herzen 24' AND description = 'Agencja z Bydgoszczy kierująca opiekunki do pracy w Niemczech (w dokumentach skrót PmH). Brak sprawdzonych danych o warunkach pracy.';
+
 CREATE TABLE IF NOT EXISTS reviews (
   id          SERIAL PRIMARY KEY,
   offer_id    INTEGER NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
