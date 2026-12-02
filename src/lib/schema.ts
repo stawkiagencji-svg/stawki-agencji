@@ -62,6 +62,15 @@ UPDATE offers SET pay_min = 1900, pay_max = 2600, pay_note = '1 900–2 600 € 
 UPDATE offers SET pay_note = '1 900–2 600 € netto/mies., zależnie od zlecenia (informacja od agencji).'
   WHERE name = 'Active Intercare' AND pay_note LIKE 'Według informacji od agencji:%';
 
+-- 02.12.2026: dopisana Pflege mit Herzen 24 (Bydgoszcz) – tylko sprawdzone fakty, bez stawek.
+INSERT INTO offers (name, description, city, pay_note, verified, source, notes)
+  SELECT 'Pflege mit Herzen 24',
+    'Agencja z Bydgoszczy kierująca opiekunki do pracy w Niemczech (w dokumentach skrót PmH). Brak sprawdzonych danych o warunkach pracy.',
+    'Bydgoszcz', 'Brak sprawdzonych danych o stawce.', '2026-12-02',
+    'Rejestr Agencji Zatrudnienia KRAZ (stor.praca.gov.pl), sprawdzenie 02.12.2026',
+    'Nie znaleźliśmy tej agencji w Rejestrze Agencji Zatrudnienia (KRAZ) pod tą nazwą (stan na 02.12.2026). Przed wyjazdem poproś agencję o numer wpisu do KRAZ i sprawdź go na stor.praca.gov.pl.'
+  WHERE EXISTS (SELECT 1 FROM offers) AND NOT EXISTS (SELECT 1 FROM offers WHERE name = 'Pflege mit Herzen 24');
+
 CREATE TABLE IF NOT EXISTS reviews (
   id          SERIAL PRIMARY KEY,
   offer_id    INTEGER NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
