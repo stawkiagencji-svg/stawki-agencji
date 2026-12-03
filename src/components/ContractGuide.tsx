@@ -27,7 +27,7 @@ const GUIDE = [
 
 export default function ContractGuide() {
   return (
-    <section className="guide">
+    <section className="guide" id="umowy">
       <div className="eyebrow">Formy zatrudnienia</div>
       <h2>Czym różnią się formy umów</h2>
       <div className="grid">

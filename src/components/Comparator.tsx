@@ -75,6 +75,7 @@ const CATEGORIES: { label: string; toggles: [Toggle, string][] }[] = [
 export default function Comparator({ offers, reviews }: { offers: Offer[]; reviews: Review[] }) {
   const [f, setF] = useState<Filters>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<number[]>([]);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -92,6 +93,9 @@ export default function Comparator({ offers, reviews }: { offers: Offer[]; revie
   };
 
   const allContracts = f.contracts.length === ALL_CONTRACTS.length;
+  // Liczba zmienionych filtrów – pokazywana na przycisku „Filtry” na telefonie.
+  const activeFilters = (Object.keys(DEFAULT_FILTERS) as (keyof Filters)[])
+    .filter((k) => k !== "sort" && JSON.stringify(f[k]) !== JSON.stringify(DEFAULT_FILTERS[k])).length;
   const reviewsOf = useMemo(() => {
     const m = new Map<number, Review[]>();
     for (const r of reviews) m.set(r.offerId, [...(m.get(r.offerId) ?? []), r]);
@@ -129,13 +133,13 @@ export default function Comparator({ offers, reviews }: { offers: Offer[]; revie
 
   return (
     <>
-      <header className="top">
-        <div>
+      <header className="hero">
+        <div className="herotext">
           <div className="eyebrow">Opieka 24h · Polska → Niemcy</div>
-          <h1>Stawki Agencji</h1>
+          <h1>Porównaj agencje opiekuńcze, zanim podpiszesz umowę</h1>
           <p className="lede">
-            Porównaj stawki agencji opiekuńczych w Niemczech: ile płacą na rękę, jaką umowę oferują, czy opłacają
-            dojazd i składki oraz jakie wsparcie dają na miejscu. Zestaw do trzech agencji obok siebie.
+            Ile płacą na rękę, jaką umowę oferują, czy opłacają dojazd i składki oraz jakie wsparcie dają na miejscu.
+            Wszystko w jednym miejscu – zestaw do trzech agencji obok siebie.
           </p>
           {affiliated.length > 0 && (
             <p className="disclosure">
@@ -144,8 +148,8 @@ export default function Comparator({ offers, reviews }: { offers: Offer[]; revie
             </p>
           )}
           <div className="cta">
-            <a className="btn" href="/zglos-agencje">Zgłoś agencję</a>
-            <span>Znasz agencję, której tu brakuje?</span>
+            <a className="btn gold" href="#oferty">Zobacz agencje</a>
+            <a className="btn outline" href="/zglos-agencje">Zgłoś agencję</a>
           </div>
         </div>
         <div className="stats" aria-live="polite">
@@ -158,8 +162,12 @@ export default function Comparator({ offers, reviews }: { offers: Offer[]; revie
         </div>
       </header>
 
-      <div className="layout">
-        <aside className="filters" aria-label="Filtry">
+      <div className="layout" id="oferty">
+        <aside className={`filters${filtersOpen ? " open" : ""}`} aria-label="Filtry" id="filtry">
+          <div className="fhead">
+            <h2>Filtry</h2>
+            <button type="button" className="ghost" onClick={() => setFiltersOpen(false)} aria-label="Zamknij filtry">✕</button>
+          </div>
           <fieldset>
             <legend>Chcę zarabiać co najmniej</legend>
             <input type="range" id="f-min" min={1000} max={3000} step={50} value={f.min}
@@ -200,11 +208,19 @@ export default function Comparator({ offers, reviews }: { offers: Offer[]; revie
               ))}
             </fieldset>
           ))}
-          <button className="ghost" type="button" onClick={() => update(DEFAULT_FILTERS)}>Wyczyść filtry</button>
+          <div className="factions">
+            <button className="ghost" type="button" onClick={() => update(DEFAULT_FILTERS)}>Wyczyść filtry</button>
+            <button className="primary fshow" type="button" onClick={() => setFiltersOpen(false)}>
+              Pokaż {visible.length} {plural(visible.length, "agencję", "agencje", "agencji")}
+            </button>
+          </div>
         </aside>
 
         <main>
           <div className="listhead">
+            <button type="button" className="ftoggle" onClick={() => setFiltersOpen(true)} aria-controls="filtry" aria-expanded={filtersOpen}>
+              Filtry{activeFilters > 0 && <span className="badge">{activeFilters}</span>}
+            </button>
             <span className="count">{visible.length} z {offers.length} agencji</span>
             <label htmlFor="sort">Sortuj
               <select id="sort" value={f.sort} onChange={(e) => update({ sort: e.target.value as SortKey })}>
@@ -304,7 +320,9 @@ function OfferCard({ o, reviews, minLine, selected, compareDisabled, onCompare }
       <div className="orow">
         <div className="ohead">
           <div className="oname">
-            {o.logo && <img className="ologo" src={o.logo} alt="" width={96} height={40} loading="lazy" />}
+            {o.logo
+              ? <img className="ologo" src={o.logo} alt="" width={96} height={40} loading="lazy" />
+              : <span className="oavatar" aria-hidden="true">{o.name.trim().charAt(0).toUpperCase()}</span>}
             <h3>{o.name}</h3>
             {o.promoted && <span className="chip promo">Oferta promowana</span>}
             {o.affiliated && <span className="chip promo">Tu pracuje autorka serwisu</span>}

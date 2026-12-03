@@ -3,7 +3,7 @@ const QUESTIONS: [string, string][] = [["Od jakiej kwoty liczycie składki ZUS?"
 
 export default function AskAgency() {
   return (
-    <section className="ask">
+    <section className="ask" id="pytania">
       <div className="eyebrow">Zanim podpiszesz</div>
       <h2>O co zapytać agencję</h2>
       <ol>

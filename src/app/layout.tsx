@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Bricolage_Grotesque, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
 import ServiceWorker from "@/components/ServiceWorker";
+import { owner } from "@/lib/owner";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], weight: ["600", "800"], variable: "--font-display" });
@@ -18,26 +19,45 @@ export const metadata: Metadata = {
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 
-export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#2448b8" };
+export const viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#16307f" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pl" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <ServiceWorker />
-        <div className="wrap">
-          {children}
-          <footer className="site">
+        <header className="sitebar">
+          <div className="sitebar-in">
+            <Link href="/" className="brand" aria-label="Stawki Agencji – strona główna">
+              <img src="/icons/icon-192.png" alt="" width={36} height={36} />
+              <span>Stawki Agencji</span>
+            </Link>
+            <nav aria-label="Menu">
+              <Link href="/#oferty">Porównywarka</Link>
+              <Link href="/#umowy">Umowy</Link>
+              <Link href="/regulamin-agencji">Dla agencji</Link>
+              <Link href="/zglos-agencje" className="navcta">Zgłoś agencję</Link>
+            </nav>
+          </div>
+        </header>
+        <div className="wrap">{children}</div>
+        <footer className="site">
+          <div className="site-in">
+            <div className="fbrand">
+              <Link href="/" className="brand"><img src="/icons/icon-192.png" alt="" width={32} height={32} /><span>Stawki Agencji</span></Link>
+              <p>Bezstronna porównywarka agencji opiekuńczych dla opiekunek pracujących w Niemczech. Oferty promowane są zawsze wyraźnie oznaczone.</p>
+              <p><a href={`mailto:${owner.email}`}>{owner.email}</a></p>
+            </div>
             <nav aria-label="Informacje">
               <Link href="/zglos-agencje">Zgłoś agencję</Link>
               <Link href="/jak-tworzymy-ranking">Jak tworzymy ranking</Link>
+              <Link href="/regulamin-agencji">Dla agencji</Link>
               <Link href="/regulamin">Regulamin</Link>
               <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
-              <Link href="/regulamin-agencji">Dla agencji</Link>
             </nav>
-            <p>Dane mają charakter informacyjny i nie stanowią oferty pracy. Zawsze potwierdź warunki bezpośrednio u agencji.</p>
-          </footer>
-        </div>
+          </div>
+          <p className="fnote">Dane mają charakter informacyjny i nie stanowią oferty pracy. Zawsze potwierdź warunki bezpośrednio u agencji.</p>
+        </footer>
       </body>
     </html>
   );
