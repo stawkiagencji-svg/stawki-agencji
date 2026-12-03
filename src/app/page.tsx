@@ -14,6 +14,14 @@ export default async function Home() {
       <Comparator offers={offers} reviews={reviews} />
       <AskAgency />
       <ContractGuide />
+      <section className="agencyband">
+        <div>
+          <div className="eyebrow">Prowadzisz agencję?</div>
+          <h2>Dodaj logo i przycisk „Aplikuj” – od 104 zł miesięcznie</h2>
+          <p>Podstawowy wpis jest bezpłatny. Pierwsze 20 agencji: 30 dni za darmo.</p>
+        </div>
+        <a className="btn gold" href="/dla-agencji">Zobacz cennik</a>
+      </section>
     </>
   );
 }

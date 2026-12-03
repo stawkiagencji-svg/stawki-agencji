@@ -35,7 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Menu">
               <Link href="/#oferty">Porównywarka</Link>
               <Link href="/#umowy">Umowy</Link>
-              <Link href="/regulamin-agencji">Dla agencji</Link>
+              <Link href="/dla-agencji">Dla agencji</Link>
               <Link href="/zglos-agencje" className="navcta">Zgłoś agencję</Link>
             </nav>
           </div>
@@ -51,7 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav aria-label="Informacje">
               <Link href="/zglos-agencje">Zgłoś agencję</Link>
               <Link href="/jak-tworzymy-ranking">Jak tworzymy ranking</Link>
-              <Link href="/regulamin-agencji">Dla agencji</Link>
+              <Link href="/dla-agencji">Dla agencji</Link>
+              <Link href="/regulamin-agencji">Regulamin dla agencji</Link>
               <Link href="/regulamin">Regulamin</Link>
               <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
             </nav>
