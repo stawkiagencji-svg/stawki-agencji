@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <article className="prose">
       <h1>Polityka prywatności</h1>
-      <p className="note">Obowiązuje od 10 listopada 2026 r.</p>
+      <p className="note">Obowiązuje od 4 grudnia 2026 r.</p>
 
       <h2>Administrator danych</h2>
       <p>
@@ -18,7 +18,8 @@ export default function PrivacyPage() {
       <h2>Jakie dane przetwarzamy</h2>
       <p>
         Serwis nie wymaga rejestracji i nie zbiera danych osobowych użytkowników przeglądających oferty. Nie używamy
-        narzędzi analitycznych ani reklamowych. Dane osobowe przetwarzamy tylko w sytuacjach opisanych poniżej.
+        narzędzi reklamowych. Do liczenia odwiedzin używamy wyłącznie anonimowej statystyki opisanej poniżej. Dane
+        osobowe przetwarzamy tylko w sytuacjach opisanych poniżej.
       </p>
       <ul>
         <li>
@@ -26,6 +27,13 @@ export default function PrivacyPage() {
           rodzaj przeglądarki) w celu zapewnienia bezpieczeństwa i działania serwisu. Podstawa: prawnie uzasadniony
           interes administratora (art. 6 ust. 1 lit. f RODO). Logi są przechowywane przez okres ustalony przez dostawcę
           hostingu, zwykle nie dłużej niż 30 dni.
+        </li>
+        <li>
+          <b>Statystyka odwiedzin.</b> Korzystamy z Vercel Web Analytics, żeby wiedzieć, ile osób odwiedza serwis,
+          które strony oglądają i skąd trafiają (np. z Facebooka lub Instagrama). Narzędzie nie używa plików cookie
+          i nie zapisuje niczego na Twoim urządzeniu. Wizyty są liczone w formie zbiorczej, bez tworzenia profilu
+          użytkownika; adres IP służy tylko do chwilowego rozróżnienia odwiedzin i nie jest przechowywany. Podstawa:
+          prawnie uzasadniony interes administratora, czyli poznanie zasięgu serwisu (art. 6 ust. 1 lit. f RODO).
         </li>
         <li>
           <b>Formularz „Zgłoś agencję”.</b> Przetwarzamy informację, kim jesteś (np. opiekunka, pracownik agencji),
@@ -71,7 +79,7 @@ export default function PrivacyPage() {
       <p>
         Serwis zapisuje w pamięci Twojej przeglądarki (localStorage) wybrane filtry, żeby przywrócić je przy następnej
         wizycie. Te dane zostają na Twoim urządzeniu i nie są wysyłane na serwer. Możesz je usunąć, czyszcząc dane
-        strony w przeglądarce. Serwis nie używa plików cookie wobec użytkowników. Jeden techniczny plik cookie służy
+        strony w przeglądarce. Serwis nie używa plików cookie wobec użytkowników, również do statystyki odwiedzin. Jeden techniczny plik cookie służy
         wyłącznie do logowania administratora.
       </p>
 
