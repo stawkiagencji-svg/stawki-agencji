@@ -2,6 +2,7 @@ import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Bricolage_Grotesque, Source_Sans_3, IBM_Plex_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import ServiceWorker from "@/components/ServiceWorker";
 import "./globals.css";
 
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pl" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <ServiceWorker />
+        <Analytics />
         <div className="wrap">
           {children}
           <footer className="site">
