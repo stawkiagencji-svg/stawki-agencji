@@ -220,14 +220,29 @@ footer.site p { margin: 10px 0 0; }
 .logonow img { height: 40px; max-width: 120px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 4px; }
 
 /* Cennik */
-.plans { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.plan { display: grid; gap: 6px; align-content: start; position: relative; }
-.plan h2 { font: 800 15px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 0; }
-.plan .price { font: 800 40px/1.1 var(--display); margin: 4px 0 0; }
-.plan .price small { font-size: 16px; font-weight: 600; color: var(--muted); }
-.plan .note s { color: var(--bad); }
-.plan ul { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 4px; }
-.plan.best { border: 2px solid var(--pay); }
-.plan.best .chip { justify-self: start; }
-.founder { margin: 16px 0; background: var(--pay-soft); border-color: transparent; }
-.founder b { font: 800 22px var(--display); margin-right: 8px; }
+.pricehero { background: linear-gradient(160deg, #2448b8 0%, #16297a 60%, #0f1d5c 100%); color: #fff; border-radius: 18px; padding: 28px 22px 24px; }
+.pricehero .eyebrow { color: #f0b44c; }
+.pricehero h1 { color: #fff; font-size: clamp(40px, 9vw, 64px); margin: 4px 0; }
+.pricehero .lede { color: #dbe3ff; }
+.plans { display: grid; gap: 16px; margin-top: 22px; }
+.plan { background: #fff; color: #18212d; border-radius: 16px; padding: 20px; display: grid; gap: 10px; align-content: start; position: relative; }
+.plan h2 { font: 800 14px var(--display); text-transform: uppercase; letter-spacing: .1em; color: #2448b8; margin: 0; }
+.plan .price { font: 800 42px/1.05 var(--display); margin: 6px 0 2px; color: #18212d; white-space: nowrap; }
+.plan .price small { font-size: 16px; font-weight: 600; color: #5b6778; }
+.plan .sub { color: #5b6778; font-size: 14px; margin: 0; }
+.plan .sub s { color: #b3261e; font-weight: 700; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.plan li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.35; }
+.plan li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border: 2px solid #1f7a4d; border-radius: 50%; color: #1f7a4d; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.plan .btn { justify-self: start; margin-top: 4px; }
+.plan.best { outline: 4px solid #f0b44c; }
+.plan .badge { position: absolute; top: -12px; right: 16px; background: #f0b44c; color: #18212d; font: 800 11px var(--display); letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+.founder { display: flex; gap: 14px; align-items: center; background: #f0b44c; color: #18212d; border-radius: 14px; padding: 14px 18px; margin: 18px 0 0; font-weight: 700; }
+.founder b { font: 900 34px var(--display); flex: none; }
+.fair { color: #c9d3f5; font-size: 14px; margin: 14px 0 0; }
+.pricefacts { margin: 18px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+@media (min-width: 640px) {
+  .plan { grid-template-columns: 240px 1fr; column-gap: 24px; padding: 24px 26px; }
+  .plan ul { padding-top: 4px; }
+  .plan .btn { grid-column: 2; }
+}

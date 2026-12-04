@@ -50,6 +50,30 @@ ALTER TABLE offers ADD COLUMN IF NOT EXISTS logo BYTEA;
 ALTER TABLE offers ADD COLUMN IF NOT EXISTS logo_type TEXT NOT NULL DEFAULT '';
 
 -- Opinie opiekunek. Nowe czekają na sprawdzenie (published = false); ip_hash służy tylko do limitu i znika po 30 dniach.
+-- Od listopada 2026 r. autorka nie pracuje w Antczak Care – zdejmujemy oznaczenie „Tu pracuje autorka serwisu”.
+UPDATE offers SET affiliated = FALSE WHERE affiliated AND name = 'Antczak Care';
+-- 28.11.2026: aktualne warunki od Active Intercare (e-mail od agencji). Warunek na datę weryfikacji, żeby nie nadpisać późniejszych zmian z panelu.
+UPDATE offers SET pay_min = 1900, pay_max = 2600, pay_note = '1 900–2 600 € netto/mies., zależnie od zlecenia (informacja od agencji).',
+  contracts = '{de}', contract_note = 'Zatrudnienie w modelu niemieckim.',
+  insurance = 'Ubezpieczenie społeczne w Niemczech (model niemiecki).',
+  notes = 'Agencja deklaruje sprawdzone miejsca zleceń.', verified = '2026-11-28',
+  source = source || ' | informacja od agencji (e-mail, 28.11.2026)', updated_at = now()
+  WHERE name = 'Active Intercare' AND verified < '2026-11-28';
+UPDATE offers SET pay_note = '1 900–2 600 € netto/mies., zależnie od zlecenia (informacja od agencji).'
+  WHERE name = 'Active Intercare' AND pay_note LIKE 'Według informacji od agencji:%';
+
+-- 02.12.2026: dopisana Pflege mit Herzen 24 (Bydgoszcz) – tylko sprawdzone fakty, bez stawek.
+INSERT INTO offers (name, description, city, pay_note, verified, source, notes)
+  SELECT 'Pflege mit Herzen 24',
+    'Agencja z Bydgoszczy kierująca opiekunki do pracy w Niemczech (w dokumentach skrót PmH). Brak sprawdzonych danych o warunkach pracy.',
+    'Bydgoszcz', 'Brak sprawdzonych danych o stawce.', '2026-12-02',
+    'Rejestr Agencji Zatrudnienia KRAZ (stor.praca.gov.pl), sprawdzenie 02.12.2026',
+    'Nie znaleźliśmy tej agencji w Rejestrze Agencji Zatrudnienia (KRAZ) pod tą nazwą (stan na 02.12.2026). Przed wyjazdem poproś agencję o numer wpisu do KRAZ i sprawdź go na stor.praca.gov.pl.'
+  WHERE EXISTS (SELECT 1 FROM offers) AND NOT EXISTS (SELECT 1 FROM offers WHERE name = 'Pflege mit Herzen 24');
+
+UPDATE offers SET description = 'Agencja z Bydgoszczy kierująca opiekunki do pracy w Niemczech (w dokumentach skrót PmH). Uwaga: nie znaleźliśmy jej w rejestrze agencji zatrudnienia KRAZ (stan na 02.12.2026). Przed wyjazdem poproś o numer wpisu do KRAZ.', updated_at = now()
+  WHERE name = 'Pflege mit Herzen 24' AND description = 'Agencja z Bydgoszczy kierująca opiekunki do pracy w Niemczech (w dokumentach skrót PmH). Brak sprawdzonych danych o warunkach pracy.';
+
 CREATE TABLE IF NOT EXISTS reviews (
   id          SERIAL PRIMARY KEY,
   offer_id    INTEGER NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
@@ -86,6 +110,4 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS billing TEXT NOT NULL DEFAULT 'monthly';
--- Autorka nie współpracuje już z Antczak Care (od 20.11.2026): usuwamy etykietę „Tu pracuje autorka serwisu”.
-UPDATE offers SET affiliated = FALSE WHERE affiliated AND name = 'Antczak Care';
 `;

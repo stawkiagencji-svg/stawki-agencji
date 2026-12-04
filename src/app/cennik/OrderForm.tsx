@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { BILLING, PACKAGES, type Billing, type PackageKey } from "@/lib/packages";
 import { submitOrder, type OrderState } from "./actions";
 
-export default function OrderForm({ token, email }: { token: string; email: string }) {
+export default function OrderForm({ token, email, initialPackage = "premium" }: { token: string; email: string; initialPackage?: PackageKey }) {
   const [state, action, pending] = useActionState<OrderState, FormData>(submitOrder, {});
   const val = (k: string) => state.values?.[k] ?? "";
 
@@ -35,7 +35,7 @@ export default function OrderForm({ token, email }: { token: string; email: stri
         <div className="row">
           {(Object.keys(PACKAGES) as PackageKey[]).map((k) => (
             <label className="chk" key={k}>
-              <input type="radio" name="package" value={k} required defaultChecked={(val("package") || "premium") === k} />{" "}
+              <input type="radio" name="package" value={k} required defaultChecked={(val("package") || initialPackage) === k} />{" "}
               {PACKAGES[k].name} – {PACKAGES[k].founder} zł / mies.
             </label>
           ))}
