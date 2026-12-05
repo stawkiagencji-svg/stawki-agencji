@@ -23,12 +23,28 @@ export default function RankingPage() {
         Domyślnie oferty są uporządkowane według najwyższej stawki miesięcznej netto. Możesz zmienić kolejność na stawkę
         minimalną, nazwę lub datę weryfikacji.
       </p>
-      <h2>O autorce</h2>
+      <h2 id="o-autorce">O autorce</h2>
+      <div className="author-full">
+        <img src="/autorka.jpg" alt="Karolina Woźniak" width={96} height={96} />
+        <div>
+          <b>Karolina Woźniak</b>
+          <span>Opiekunka · dyspozycja · menedżerka · dyrektorka oddziału</span>
+        </div>
+      </div>
       <p>
-        Porównywarkę prowadzi była opiekunka, która zna tę pracę od środka. Do listopada 2026 r. pracowała jako
-        dyrektorka oddziału Antczak Care; obecnie nie jest związana z żadną agencją. Gdyby to się zmieniło, ta agencja
-        zostanie oznaczona na liście etykietą „Tu pracuje autorka serwisu”. Wszystkie agencje są sortowane według tych
-        samych zasad, a dane o każdej z nich pochodzą ze źródeł podanych przy ofercie.
+        Nazywam się Karolina Woźniak. Znam tę pracę z każdej strony: byłam opiekunką, pracowałam w dziale dyspozycji,
+        byłam menedżerką i dyrektorką oddziału agencji opiekuńczej. Wiem, jak to wygląda od zaplecza: jak powstają
+        stawki, czego agencje nie mówią przy rekrutacji i gdzie opiekunki najczęściej tracą pieniądze.
+      </p>
+      <p>
+        Stawki Agencji założyłam, żeby opiekunki miały uczciwą grę: jasne stawki, porównanie warunków w jednym miejscu
+        i możliwość podzielenia się opinią o swojej agencji. Każda agencja może publicznie odpowiedzieć na opinię, a to
+        motywuje do poprawy na przyszłość.
+      </p>
+      <p>
+        Nie jestem dziś związana z żadną agencją. Gdyby to się zmieniło, ta agencja zostanie oznaczona na liście
+        etykietą „Tu pracuje autorka serwisu”. Wszystkie agencje są sortowane według tych samych zasad, a dane o każdej
+        z nich pochodzą ze źródeł podanych przy ofercie.
       </p>
       <h2>Oferty promowane</h2>
       <p>

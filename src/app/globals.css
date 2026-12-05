@@ -273,3 +273,14 @@ header.top .stat span { color: #c9d4f5; }
 header.top .disclosure { background: rgba(255,255,255,.1); color: #fde7bf; }
 
 .prose > h1:first-child { background: var(--brand-grad); color: #fff; border-radius: 18px; padding: 24px 22px; margin-bottom: 14px; }
+
+/* Autorka */
+.author { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: start; margin: 32px 0 0; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 14px; padding: 20px; }
+.author img, .author-full img { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--gold); }
+.author h2 { margin-bottom: 6px; }
+.author p { margin: 0; color: var(--muted); }
+.author a { font-weight: 600; white-space: nowrap; }
+.author-full { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; background: var(--brand-grad); color: #dbe3ff; border-radius: 18px; padding: 20px; margin: 8px 0 16px; }
+.author-full b { display: block; color: #fff; font: 800 20px/1.2 var(--display); }
+.author-full span { display: block; color: var(--gold); font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+@media (max-width: 480px) { .author, .author-full { grid-template-columns: 72px 1fr; gap: 14px; padding: 16px; } .author img, .author-full img { width: 72px; height: 72px; } }

@@ -1,6 +1,7 @@
 import Comparator from "@/components/Comparator";
 import AskAgency from "@/components/AskAgency";
 import ContractGuide from "@/components/ContractGuide";
+import AboutAuthor from "@/components/AboutAuthor";
 import { listPublishedOffers } from "@/lib/offers";
 import { listPublishedReviews } from "@/lib/reviews";
 
@@ -12,6 +13,7 @@ export default async function Home() {
   return (
     <>
       <Comparator offers={offers} reviews={reviews} />
+      <AboutAuthor />
       <AskAgency />
       <ContractGuide />
     </>
