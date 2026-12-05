@@ -27,9 +27,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ServiceWorker />
         <Analytics />
+        <header className="brandbar">
+          <div className="brandbar-in">
+            <Link href="/" className="brand">
+              <img src="/icons/icon-192.png" alt="" width={32} height={32} />
+              <span>Stawki <b>Agencji</b></span>
+            </Link>
+            <Link href="/cennik" className="brandbar-link">Dla agencji</Link>
+          </div>
+        </header>
         <div className="wrap">
           {children}
-          <footer className="site">
+        </div>
+        <footer className="site">
+          <div className="site-in">
             <nav aria-label="Informacje">
               <Link href="/zglos-agencje">Zgłoś agencję</Link>
               <Link href="/cennik">Cennik dla agencji</Link>
@@ -39,8 +50,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/regulamin-agencji">Regulamin dla agencji</Link>
             </nav>
             <p>Dane mają charakter informacyjny i nie stanowią oferty pracy. Zawsze potwierdź warunki bezpośrednio u agencji.</p>
-          </footer>
-        </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
