@@ -190,6 +190,8 @@ footer.site p { margin: 10px 0 0; }
 .thanks p { margin: 0; }
 .disclosure { font-size: 13px; color: var(--warn); background: var(--warn-soft); border-radius: 6px; padding: 8px 12px; margin: 12px 0 0; max-width: 62ch; }
 .cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 14px; font-size: 14px; color: var(--muted); }
+.cta-agency { flex-basis: 100%; }
+.cta-agency a { color: var(--accent); font-weight: 600; }
 
 /* Opinie */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
