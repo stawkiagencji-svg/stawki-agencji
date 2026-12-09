@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { sign } from "@/lib/auth";
+import { notify } from "@/lib/notify";
 import { createOrder } from "@/lib/orders";
 import { BILLING, PACKAGES, type Billing, type PackageKey } from "@/lib/packages";
 
@@ -50,5 +51,11 @@ export async function submitOrder(_: OrderState, form: FormData): Promise<OrderS
     phone: text(form, "phone", 40), email, applyUrl, startDate: text(form, "startDate", 10), notes: text(form, "notes", 1000),
   }, sign("ip:" + ip));
   if (error) return fail(error);
+  await notify(`Nowe zamówienie: ${PACKAGES[pkg as PackageKey].name} – ${agency}`, [
+    ["Pakiet", PACKAGES[pkg as PackageKey].name], ["Płatność", BILLING[billing as Billing]], ["Agencja", agency],
+    ["Firma", company], ["NIP", nip], ["Adres", text(form, "address", 300)], ["Kontakt", contactName],
+    ["Telefon", text(form, "phone", 40)], ["E-mail", email], ["Link do formularza", applyUrl],
+    ["Start", text(form, "startDate", 10)], ["Uwagi", text(form, "notes", 1000)],
+  ], email);
   return { ok: true, n: Date.now() };
 }

@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { sign } from "@/lib/auth";
+import { notify } from "@/lib/notify";
 import { createSubmission, parseOfferForm } from "@/lib/offers";
 import { SUBMITTER_ROLES } from "@/lib/types";
 
@@ -50,5 +51,11 @@ export async function submitAgency(_: SubmitState, form: FormData): Promise<Subm
   const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || h.get("x-real-ip") || "unknown";
   const error = await createSubmission(offer, { role, email, ipHash: sign("ip:" + ip) });
   if (error) return fail(error);
+  const o = parsed.offer;
+  await notify(`Nowe zgłoszenie agencji: ${o.name}`, [
+    ["Agencja", o.name], ["Zgłasza", SUBMITTER_ROLES[role as keyof typeof SUBMITTER_ROLES]], ["E-mail", email],
+    ["Strona", o.website], ["Stawka", o.payMin || o.payMax ? `${o.payMin ?? "?"}–${o.payMax ?? "?"} €` : o.payNote],
+    ["Uwagi", o.notes],
+  ], email);
   return { ok: true, n: Date.now() };
 }
