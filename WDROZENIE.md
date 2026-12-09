@@ -41,6 +41,9 @@ GitHub przechowuje kod. Vercel pobiera go stamtąd i publikuje stronę.
    | `SITE_OWNER_NAME` | Twoje imię i nazwisko (do regulaminu) |
    | `SITE_OWNER_ADDRESS` | Adres do korespondencji |
    | `SITE_CONTACT_EMAIL` | E-mail kontaktowy serwisu |
+   | `NOTIFY_GMAIL_USER` | (opcjonalnie) adres Gmail, z którego idą powiadomienia o zamówieniach i zgłoszeniach |
+   | `NOTIFY_GMAIL_APP_PASSWORD` | (opcjonalnie) hasło aplikacji Google dla tego konta (myaccount.google.com/apppasswords) |
+   | `NOTIFY_TO` | (opcjonalnie) dokąd wysyłać powiadomienia; domyślnie na `NOTIFY_GMAIL_USER` |
 
 4. Kliknij **Deploy**. Pierwsza próba może skończyć się błędem połączenia z bazą – to normalne, bazę dodasz w kroku 4.
 
