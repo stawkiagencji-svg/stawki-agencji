@@ -67,7 +67,8 @@ export default function PrivacyPage() {
         </li>
         <li>
           <b>Aplikowanie do agencji.</b> Przycisk „Aplikuj na stronie agencji” otwiera stronę agencji. Dane wpisane
-          w jej formularzu otrzymuje wyłącznie agencja, która jest ich administratorem. My ich nie widzimy.
+          w jej formularzu otrzymuje wyłącznie agencja, która jest ich administratorem. My ich nie widzimy. Liczymy tylko,
+          ile razy kliknięto przycisk przy danej agencji w danym miesiącu (sama liczba, bez danych osobowych i adresu IP).
         </li>
         <li>
           <b>Dane agencji.</b> Przy ofertach prezentujemy publicznie dostępne informacje o agencjach (nazwa, strona

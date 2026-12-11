@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sign } from "@/lib/auth";
-import { FOUNDER_MONTHS, FOUNDER_SLOTS, FREE_FEATURES, PACKAGES, TRIAL_DAYS, type PackageKey } from "@/lib/packages";
+import { EXTRAS, FOUNDER_MONTHS, FOUNDER_SLOTS, FREE_FEATURES, PACKAGES, TRIAL_DAYS, type PackageKey } from "@/lib/packages";
 import { owner } from "@/lib/owner";
 import OrderForm from "./OrderForm";
 
@@ -33,7 +33,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           </section>
           {(Object.keys(PACKAGES) as PackageKey[]).map((k) => (
             <section className={`plan${k === "premium" ? " best" : ""}`} key={k}>
-              {k === "premium" && <span className="badge">Najwięcej widoczności</span>}
+              {k === "premium" && <span className="badge">Najczęściej wybierany</span>}
+              {k === "partner" && <span className="badge">Najwięcej widoczności</span>}
               <div className="plan-head">
                 <h2>{PACKAGES[k].name}</h2>
                 <p className="price">{PACKAGES[k].founder} zł <small>/ mies.</small></p>
@@ -61,11 +62,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <li>Płatność przelewem po okresie bezpłatnym, co miesiąc z góry. Przy płatności za 12 miesięcy z góry płacisz za 10.</li>
         <li>Pakiet możesz zakończyć w każdej chwili z końcem opłaconego miesiąca.</li>
         <li>Jednocześnie wyświetlamy najwyżej trzy oferty promowane, rotacyjnie.</li>
+        <li>Usługi jednorazowe: {EXTRAS.map((e) => `${e.name} – ${e.price} zł`).join("; ")}. Zamówienie e-mailem.</li>
         <li>Szczegóły: <Link href="/regulamin-agencji">Regulamin usług dla agencji</Link>. Pytania: {owner.email}.</li>
       </ul>
 
       <h2 style={{ margin: "28px 0 10px" }}>Zamów pakiet</h2>
-      <OrderForm token={`${ts}.${sign("order:" + ts)}`} email={owner.email} initialPackage={pakiet === "standard" ? "standard" : "premium"} />
+      <OrderForm token={`${ts}.${sign("order:" + ts)}`} email={owner.email} initialPackage={pakiet && pakiet in PACKAGES ? (pakiet as PackageKey) : "premium"} />
     </div>
   );
 }

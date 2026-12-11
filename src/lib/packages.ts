@@ -3,8 +3,8 @@
 export const PACKAGES = {
   standard: {
     name: "Standard",
-    regular: 199,
-    founder: 139,
+    regular: 299,
+    founder: 209,
     features: [
       "Logo agencji przy ofercie",
       "Przycisk „Aplikuj” do Twojego formularza",
@@ -14,8 +14,8 @@ export const PACKAGES = {
   },
   premium: {
     name: "Premium",
-    regular: 449,
-    founder: 314,
+    regular: 699,
+    founder: 489,
     features: [
       "Wszystko z pakietu Standard",
       "Oferta promowana na górze listy",
@@ -24,13 +24,31 @@ export const PACKAGES = {
       "Zmiany danych w 24 h",
     ],
   },
+  partner: {
+    name: "Partner",
+    regular: 1490,
+    founder: 1040,
+    features: [
+      "Wszystko z pakietu Premium",
+      "Film o agencji raz na kwartał",
+      "2 posty o agencji na naszym Facebooku w miesiącu",
+      "Agencja polecana w filmach i poradach dla opiekunek",
+      "Miesięczny raport kliknięć „Aplikuj”",
+    ],
+  },
 } as const;
 export type PackageKey = keyof typeof PACKAGES;
 
 export const FREE_FEATURES = ["Agencja na liście i w porównaniu", "Opinie opiekunek", "Dane sprawdzane przez nas co 1–2 miesiące"];
-export const FOUNDER_SLOTS = 20;
+export const FOUNDER_SLOTS = 10;
 export const FOUNDER_MONTHS = 12;
 export const TRIAL_DAYS = 30;
+
+/** Usługi jednorazowe (ceny w zł). */
+export const EXTRAS = [
+  { name: "Film o agencji (do 60 s, na nasze kanały i dla agencji)", price: 790 },
+  { name: "Post sponsorowany na naszym Facebooku", price: 290 },
+] as const;
 
 export const BILLING = { monthly: "Miesięcznie", yearly: "Rocznie z góry (12 miesięcy w cenie 10)" } as const;
 export type Billing = keyof typeof BILLING;

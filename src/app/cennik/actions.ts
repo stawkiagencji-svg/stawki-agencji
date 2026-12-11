@@ -27,7 +27,7 @@ export async function submitOrder(_: OrderState, form: FormData): Promise<OrderS
   if (age > MAX_FILL_MS) return fail("Formularz wygasł. Odśwież stronę i wyślij go ponownie.");
 
   const pkg = String(form.get("package") ?? "");
-  if (!(pkg in PACKAGES)) return fail("Wybierz pakiet: Standard albo Premium.");
+  if (!(pkg in PACKAGES)) return fail("Wybierz pakiet: Standard, Premium albo Partner.");
   const billing = String(form.get("billing") ?? "monthly");
   if (!(billing in BILLING)) return fail("Wybierz sposób płatności.");
   const agency = text(form, "agency", 120);
