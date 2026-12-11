@@ -110,4 +110,11 @@ CREATE TABLE IF NOT EXISTS orders (
   created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS billing TEXT NOT NULL DEFAULT 'monthly';
+-- Kliknięcia przycisku „Aplikuj” (licznik miesięczny, bez danych osobowych) – do raportów dla agencji.
+CREATE TABLE IF NOT EXISTS apply_clicks (
+  offer_id  INTEGER NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
+  month     TEXT NOT NULL,
+  clicks    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (offer_id, month)
+);
 `;

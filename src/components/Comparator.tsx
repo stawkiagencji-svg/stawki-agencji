@@ -356,7 +356,7 @@ function OfferCard({ o, reviews, minLine, selected, compareDisabled, onCompare }
       <Reviews o={o} reviews={reviews} />
       <div className="oactions">
         {o.applyUrl && (
-          <a className="btn primary" href={o.applyUrl} target="_blank" rel="noopener nofollow">Aplikuj na stronie agencji ↗</a>
+          <a className="btn primary" href={`/aplikuj/${o.id}`} target="_blank" rel="noopener nofollow">Aplikuj na stronie agencji ↗</a>
         )}
         <button type="button" onClick={onCompare} disabled={compareDisabled}>
           {selected ? "Usuń z porównania" : "Porównaj"}

@@ -4,6 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import { getOffer, listAllOffers, SUBMITTER_ROLES } from "@/lib/offers";
 import { listOrders, ORDER_STATUSES, PACKAGES } from "@/lib/orders";
 import { listAllReviews } from "@/lib/reviews";
+import { applyClicksByOffer } from "@/lib/clicks";
 import { logout, moderateReview, replyToReview, updateOrder } from "./actions";
 import DeleteButton from "./DeleteButton";
 import LoginForm from "./LoginForm";
@@ -24,8 +25,8 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
     );
   }
   const { edit, saved } = await searchParams;
-  const [offers, editing, reviews, orders] = await Promise.all([
-    listAllOffers(), edit ? getOffer(Number(edit)) : Promise.resolve(null), listAllReviews(), listOrders(),
+  const [offers, editing, reviews, orders, clicks] = await Promise.all([
+    listAllOffers(), edit ? getOffer(Number(edit)) : Promise.resolve(null), listAllReviews(), listOrders(), applyClicksByOffer(),
   ]);
   const newOrders = orders.filter((o) => o.status === "new").length;
   const newSubmissions = offers.filter((o) => o.origin === "form" && !o.published).length;
@@ -75,7 +76,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <div className="admintable panel">
         <table>
           <thead>
-            <tr><th scope="col">Agencja</th><th scope="col">Widełki</th><th scope="col">Sprawdzono</th><th scope="col">Status</th><th scope="col" /></tr>
+            <tr><th scope="col">Agencja</th><th scope="col">Widełki</th><th scope="col">Sprawdzono</th><th scope="col">Kliknięcia „Aplikuj” (ten / poprz. mies.)</th><th scope="col">Status</th><th scope="col" /></tr>
           </thead>
           <tbody>
             {offers.map((o) => (
@@ -91,6 +92,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                 </td>
                 <td className="num">{o.payMin === null && o.payMax === null ? "—" : `${o.payMin !== null ? eur(o.payMin) : "…"} – ${o.payMax !== null ? eur(o.payMax) : "…"}`}</td>
                 <td className="num">{o.verified || "—"}</td>
+                <td className="num">{o.applyUrl ? `${clicks.get(o.id)?.now ?? 0} / ${clicks.get(o.id)?.prev ?? 0}` : "—"}</td>
                 <td>
                   {o.published ? <span className="chip ok">Opublikowana</span> : <span className="chip no">Szkic – do weryfikacji</span>}{" "}
                   {o.promoted && <span className="chip promo">Promowana</span>}{" "}
