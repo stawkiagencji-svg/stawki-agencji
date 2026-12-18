@@ -7,7 +7,7 @@ export default function TermsPage() {
   return (
     <article className="prose">
       <h1>Regulamin serwisu</h1>
-      <p className="note">Obowiązuje od 10 listopada 2026 r.</p>
+      <p className="note">Obowiązuje od 18 grudnia 2026 r. Poprzednia wersja obowiązywała od 10 listopada 2026 r.</p>
 
       <h2>§ 1. Usługodawca</h2>
       <p>
@@ -21,6 +21,7 @@ export default function TermsPage() {
         <li>Informacje pochodzą z publicznych ogłoszeń agencji, od samych agencji oraz od użytkowników. Przy każdej ofercie podajemy datę weryfikacji i, jeśli to możliwe, źródło.</li>
         <li>Dane mają charakter informacyjny. Nie są ofertą pracy ani ofertą w rozumieniu Kodeksu cywilnego. Usługodawca nie jest agencją pośrednictwa pracy i nie zawiera umów w imieniu agencji.</li>
         <li>Korzystanie z serwisu przez opiekunki i opiekunów jest bezpłatne i nie wymaga rejestracji.</li>
+        <li>W zakładce „Zlecenia” agencje publikują opisy konkretnych zleceń. Treść zlecenia, w tym stawkę i warunki, podaje agencja i to ona za nią odpowiada. Usługodawca sprawdza zlecenia przed publikacją, ale nie gwarantuje, że zlecenie jest nadal dostępne.</li>
         <li>Przycisk „Aplikuj na stronie agencji” prowadzi do formularza na stronie agencji. Dane wpisane w tym formularzu trafiają bezpośrednio do agencji, na jej zasadach. Usługodawca ich nie otrzymuje.</li>
       </ol>
 

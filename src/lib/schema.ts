@@ -117,4 +117,46 @@ CREATE TABLE IF NOT EXISTS apply_clicks (
   clicks    INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (offer_id, month)
 );
+-- Pakiet agencji (free / standard / premium) – ustawiany w panelu; decyduje o limicie zleceń.
+ALTER TABLE offers ADD COLUMN IF NOT EXISTS plan TEXT NOT NULL DEFAULT 'free';
+-- Zlecenia (oferty pracy) publikowane przez agencje. Zgłoszenia z formularza czekają na sprawdzenie (published = false).
+-- submitter_email i ip_hash nigdy nie trafiają do publicznych widoków; ip_hash znika po 30 dniach.
+CREATE TABLE IF NOT EXISTS jobs (
+  id              SERIAL PRIMARY KEY,
+  offer_id        INTEGER REFERENCES offers(id) ON DELETE CASCADE,
+  agency_name     TEXT NOT NULL DEFAULT '',
+  title           TEXT NOT NULL,
+  location        TEXT NOT NULL DEFAULT '',
+  start_date      TEXT NOT NULL DEFAULT '',
+  duration        TEXT NOT NULL DEFAULT '',
+  pay_min         INTEGER CHECK (pay_min > 0),
+  pay_max         INTEGER CHECK (pay_max > 0),
+  pay_note        TEXT NOT NULL DEFAULT '',
+  german          SMALLINT CHECK (german BETWEEN 0 AND 3),
+  contract        TEXT NOT NULL DEFAULT '',
+  travel          BOOLEAN NOT NULL DEFAULT FALSE,
+  driving         BOOLEAN NOT NULL DEFAULT FALSE,
+  patient         TEXT NOT NULL DEFAULT '',
+  duties          TEXT NOT NULL DEFAULT '',
+  housing         TEXT NOT NULL DEFAULT '',
+  description     TEXT NOT NULL DEFAULT '',
+  apply_url       TEXT NOT NULL DEFAULT '',
+  contact         TEXT NOT NULL DEFAULT '',
+  featured        BOOLEAN NOT NULL DEFAULT FALSE,
+  published       BOOLEAN NOT NULL DEFAULT FALSE,
+  expires_on      DATE,
+  origin          TEXT NOT NULL DEFAULT 'admin',
+  submitter_email TEXT NOT NULL DEFAULT '',
+  ip_hash         TEXT,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS jobs_offer_idx ON jobs (offer_id) WHERE published;
+-- Kliknięcia „Aplikuj” przy zleceniach (sama liczba na miesiąc, bez danych osobowych).
+CREATE TABLE IF NOT EXISTS job_clicks (
+  job_id  INTEGER NOT NULL REFERENCES jobs(id) ON DELETE CASCADE,
+  month   TEXT NOT NULL,
+  clicks  INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (job_id, month)
+);
 `;

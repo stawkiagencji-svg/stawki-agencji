@@ -72,7 +72,7 @@ const CATEGORIES: { label: string; toggles: [Toggle, string][] }[] = [
   { label: "Opinie", toggles: [["reviewed", "Tylko agencje z opiniami opiekunek"]] },
 ];
 
-export default function Comparator({ offers, reviews }: { offers: Offer[]; reviews: Review[] }) {
+export default function Comparator({ offers, reviews, jobCounts = {} }: { offers: Offer[]; reviews: Review[]; jobCounts?: Record<number, number> }) {
   const [f, setF] = useState<Filters>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<number[]>([]);
 
@@ -226,7 +226,7 @@ export default function Comparator({ offers, reviews }: { offers: Offer[]; revie
               <div className="empty"><h3>Żadna agencja nie spełnia filtrów</h3><p>Odznacz część filtrów albo obniż minimalną stawkę.</p><p><button type="button" onClick={() => update(DEFAULT_FILTERS)}>Wyczyść filtry</button></p></div>
             ) : (
               visible.map((o) => (
-                <OfferCard key={o.id} o={o} reviews={reviewsOf.get(o.id) ?? []} minLine={f.min} selected={selected.includes(o.id)}
+                <OfferCard key={o.id} o={o} reviews={reviewsOf.get(o.id) ?? []} jobs={jobCounts[o.id] ?? 0} minLine={f.min} selected={selected.includes(o.id)}
                   compareDisabled={!selected.includes(o.id) && selected.length >= 3}
                   onCompare={() => toggleCompare(o.id)} />
               ))
@@ -295,13 +295,13 @@ function Reviews({ o, reviews }: { o: Offer; reviews: Review[] }) {
   );
 }
 
-function OfferCard({ o, reviews, minLine, selected, compareDisabled, onCompare }: {
-  o: Offer; reviews: Review[]; minLine: number; selected: boolean; compareDisabled: boolean; onCompare: () => void;
+function OfferCard({ o, reviews, jobs, minLine, selected, compareDisabled, onCompare }: {
+  o: Offer; reviews: Review[]; jobs: number; minLine: number; selected: boolean; compareDisabled: boolean; onCompare: () => void;
 }) {
   const pay = payLabel(o);
   const from = o.payMin ?? o.payMax, to = o.payMax ?? o.payMin;
   return (
-    <article className={`offer${selected ? " sel" : ""}`}>
+    <article className={`offer${selected ? " sel" : ""}`} id={`oferta-${o.id}`}>
       <div className="orow">
         <div className="ohead">
           <div className="oname">
@@ -357,6 +357,9 @@ function OfferCard({ o, reviews, minLine, selected, compareDisabled, onCompare }
       <div className="oactions">
         {o.applyUrl && (
           <a className="btn primary" href={`/aplikuj/${o.id}`} target="_blank" rel="noopener nofollow">Aplikuj na stronie agencji ↗</a>
+        )}
+        {jobs > 0 && (
+          <a className="btn ghost" href={`/zlecenia?agencja=${o.id}`}>Aktualne zlecenia: {jobs}</a>
         )}
         <button type="button" onClick={onCompare} disabled={compareDisabled}>
           {selected ? "Usuń z porównania" : "Porównaj"}
