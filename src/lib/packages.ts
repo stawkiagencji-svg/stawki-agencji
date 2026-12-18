@@ -20,6 +20,7 @@ export const PACKAGES = {
     features: [
       "Wszystko z pakietu Standard",
       "Oferta promowana na górze listy",
+      "Reklama agencji na naszej stronie – baner przygotowany przez nas",
       "Zlecenia bez limitu, wyróżnione na górze zakładki „Zlecenia”",
       "Post o agencji na naszym Facebooku 1× w miesiącu",
       "Odpowiedzi agencji pod opiniami",

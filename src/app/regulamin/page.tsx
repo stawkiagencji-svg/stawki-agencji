@@ -46,7 +46,9 @@ export default function TermsPage() {
         Agencje mogą zamówić płatny pakiet (Standard lub Premium) przez formularz na stronie „Cennik” albo e-mailem.
         Zakres pakietów, ceny, płatności i rezygnację określa „Regulamin usług dla agencji”. Oferty promowane są
         wyświetlane na początku listy i zawsze oznaczone etykietą „Oferta promowana”. Opłata nie wpływa na prezentowane
-        stawki, warunki ani opinie. Zasady kolejności opisuje strona „Jak tworzymy ranking”.
+        stawki, warunki ani opinie. Agencje z pakietem Premium mogą też wyświetlać baner reklamowy na liście agencji
+        i w zakładce „Zlecenia”. Baner jest zawsze oznaczony słowem „Reklama” i nie zmienia kolejności ani danych agencji.
+        Zasady kolejności opisuje strona „Jak tworzymy ranking”.
       </p>
 
       <h2 id="opinie">§ 7. Opinie opiekunek</h2>

@@ -41,6 +41,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         </div>
         <div style={{ display: "flex", gap: 10 }}>
           <Link className="btn" href="/admin/zlecenia">Zlecenia</Link>
+          <Link className="btn" href="/admin/reklamy">Reklamy</Link>
           <Link className="btn" href="/">Zobacz stronę</Link>
           <form action={logout}><button type="submit" className="ghost">Wyloguj</button></form>
         </div>

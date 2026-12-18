@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import {
   CONTRACTS, DETAILS, GERMAN, hasPay, sourceLinks,
   type ContractKey, type DetailKey, type Offer, type Review,
@@ -72,7 +72,9 @@ const CATEGORIES: { label: string; toggles: [Toggle, string][] }[] = [
   { label: "Opinie", toggles: [["reviewed", "Tylko agencje z opiniami opiekunek"]] },
 ];
 
-export default function Comparator({ offers, reviews, jobCounts = {} }: { offers: Offer[]; reviews: Review[]; jobCounts?: Record<number, number> }) {
+export default function Comparator({ offers, reviews, jobCounts = {}, ad }: {
+  offers: Offer[]; reviews: Review[]; jobCounts?: Record<number, number>; ad?: React.ReactNode;
+}) {
   const [f, setF] = useState<Filters>(DEFAULT_FILTERS);
   const [selected, setSelected] = useState<number[]>([]);
 
@@ -225,10 +227,13 @@ export default function Comparator({ offers, reviews, jobCounts = {} }: { offers
             ) : !visible.length ? (
               <div className="empty"><h3>Żadna agencja nie spełnia filtrów</h3><p>Odznacz część filtrów albo obniż minimalną stawkę.</p><p><button type="button" onClick={() => update(DEFAULT_FILTERS)}>Wyczyść filtry</button></p></div>
             ) : (
-              visible.map((o) => (
-                <OfferCard key={o.id} o={o} reviews={reviewsOf.get(o.id) ?? []} jobs={jobCounts[o.id] ?? 0} minLine={f.min} selected={selected.includes(o.id)}
+              visible.map((o, i) => (
+                <Fragment key={o.id}>
+                {i === Math.min(3, visible.length - 1) && ad}
+                <OfferCard o={o} reviews={reviewsOf.get(o.id) ?? []} jobs={jobCounts[o.id] ?? 0} minLine={f.min} selected={selected.includes(o.id)}
                   compareDisabled={!selected.includes(o.id) && selected.length >= 3}
                   onCompare={() => toggleCompare(o.id)} />
+                </Fragment>
               ))
             )}
           </div>
