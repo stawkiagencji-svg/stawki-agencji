@@ -51,6 +51,12 @@ export default function RankingPage() {
         Agencje mogą wykupić promowanie oferty. Oferty promowane wyświetlamy na początku listy i zawsze oznaczamy etykietą
         „Oferta promowana”. Opłata nie wpływa na podawane stawki ani na treść oferty.
       </p>
+      <h2>Reklamy agencji</h2>
+      <p>
+        Na liście agencji i w zakładce „Zlecenia” może pojawić się baner reklamowy agencji. Przygotowujemy go na podstawie
+        informacji od agencji i zawsze oznaczamy słowem „Reklama”. Baner nie zmienia kolejności agencji, ich stawek ani opinii.
+        Zanim skorzystasz z oferty z reklamy, porównaj ją z warunkami innych agencji na liście.
+      </p>
       <p>Pakiety i ceny dla agencji: <a href="/cennik">cennik</a>. Pytania: napisz na adres podany w regulaminie.</p>
     </article>
   );

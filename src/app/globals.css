@@ -318,3 +318,30 @@ header.top .disclosure { background: rgba(255,255,255,.1); color: #fde7bf; }
   .jobpay { grid-column: 1 / -1; text-align: left; }
   .brandbar-link { padding: 5px 10px; font-size: 13px; }
 }
+
+/* Reklama agencji */
+.adcard { --ad-bg: #12226b; --ad-ink: #fff; --ad-muted: #d7defa; --ad-accent: #f0b44c; --ad-cta-ink: #10194a;
+  position: relative; display: grid; grid-template-columns: 1fr; overflow: hidden; border-radius: 12px;
+  background: var(--ad-bg); color: var(--ad-ink); border: 1px solid var(--line); margin: 4px 0; }
+.adcard.ad-green { --ad-bg: #0e5a4f; --ad-muted: #d3efe9; --ad-accent: #ffd166; }
+.adcard.ad-gold { --ad-bg: #f6c453; --ad-ink: #1b1d2b; --ad-muted: #3c3a33; --ad-accent: #12226b; --ad-cta-ink: #fff; }
+.adcard.ad-light { --ad-bg: var(--surface); --ad-ink: var(--ink); --ad-muted: var(--muted); --ad-accent: var(--accent); --ad-cta-ink: #fff; }
+.adcard.withimg { grid-template-columns: minmax(0, 42%) 1fr; }
+.adimg { width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block; }
+.adbody { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.adlabel { position: absolute; top: 8px; right: 10px; font: 600 11px var(--body); letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(0,0,0,.35); color: #fff; padding: 3px 8px; border-radius: 999px; }
+.adagency { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ad-muted); padding-right: 70px; }
+.adagency img { width: 36px; height: 36px; object-fit: contain; border-radius: 8px; background: #fff; }
+.adhead { font: 800 22px/1.2 var(--display); margin: 2px 0 0; }
+.adtext { margin: 0; color: var(--ad-muted); font-size: 15px; }
+.adcta { align-self: flex-start; margin-top: 6px; background: var(--ad-accent); color: var(--ad-cta-ink); font-weight: 700;
+  padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+.adcta:hover { filter: brightness(1.06); }
+.adpreview { max-width: 760px; }
+.jobspage .adcard { margin: 16px 0 4px; }
+@media (max-width: 560px) {
+  .adcard.withimg { grid-template-columns: 1fr; }
+  .adimg { min-height: 0; aspect-ratio: 1.9; height: auto; }
+  .adhead { font-size: 20px; }
+}
