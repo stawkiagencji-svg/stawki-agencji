@@ -12,7 +12,7 @@ export default function AgencyTermsPage() {
     <article className="prose">
       <div className="eyebrow">Dla agencji</div>
       <h1>Regulamin usług dla agencji</h1>
-      <p className="note">Obowiązuje od 11 grudnia 2026 r. (poprzednia wersja: od 27 listopada 2026 r.)</p>
+      <p className="note">Obowiązuje od 27 listopada 2026 r.</p>
 
       <h2>§ 1. Definicje</h2>
       <ol>
@@ -20,7 +20,7 @@ export default function AgencyTermsPage() {
         <li><b>Serwis</b>: porównywarka agencji opieki dostępna pod adresem {owner.siteUrl} oraz w aplikacji na Androida.</li>
         <li><b>Agencja</b>: przedsiębiorca, w szczególności agencja delegująca lub zatrudniająca opiekunów osób starszych do pracy w Niemczech, który korzysta z usług na podstawie tego regulaminu.</li>
         <li><b>Pakiet Podstawowy</b>: bezpłatny wpis Agencji w Serwisie.</li>
-        <li><b>Abonament</b>: płatny pakiet Standard, Premium albo Partner, opisany w § 2.</li>
+        <li><b>Abonament</b>: płatny pakiet Standard albo Premium, opisany w § 2.</li>
         <li><b>Okres rozliczeniowy</b>: miesiąc kalendarzowy liczony od dnia rozpoczęcia płatnego Abonamentu.</li>
       </ol>
 
@@ -29,15 +29,13 @@ export default function AgencyTermsPage() {
         <li><b>Pakiet Podstawowy (bezpłatny)</b> obejmuje: prezentację Agencji na liście i w porównaniu ofert, możliwość dodawania opinii przez opiekunów oraz aktualizację danych przez Usługodawcę co 1–2 miesiące na podstawie publicznych ogłoszeń Agencji lub informacji od Agencji.</li>
         <li><b>Abonament Standard</b> obejmuje dodatkowo: logo Agencji przy ofercie, przycisk „Aplikuj na stronie agencji” prowadzący do formularza wskazanego przez Agencję, oznaczenie „Dane potwierdzone przez agencję” z datą potwierdzenia oraz wprowadzanie zmian danych zgłoszonych przez Agencję w ciągu 48 godzin w dni robocze.</li>
         <li><b>Abonament Premium</b> obejmuje wszystko z pakietu Standard oraz: wyświetlanie oferty jako „Oferta promowana” na początku listy, jeden post o Agencji na profilu Serwisu na Facebooku w każdym Okresie rozliczeniowym, publikowanie odpowiedzi Agencji pod opiniami oraz wprowadzanie zmian danych w ciągu 24 godzin w dni robocze.</li>
-        <li><b>Abonament Partner</b> obejmuje wszystko z pakietu Premium oraz: przygotowanie jednego filmu o Agencji (do 60 sekund) w każdym kwartale trwania Abonamentu, publikowanego na profilach Serwisu i przekazywanego Agencji do własnego użytku, dwa posty o Agencji na profilu Serwisu na Facebooku w każdym Okresie rozliczeniowym, polecanie Agencji jako oznaczonego partnera w materiałach Serwisu dla opiekunów oraz comiesięczny raport liczby kliknięć przycisku „Aplikuj na stronie agencji”.</li>
-        <li>Usługodawca może na zamówienie wykonać usługi jednorazowe: film o Agencji (790 zł) albo post sponsorowany na profilu Serwisu na Facebooku (290 zł). Usługi jednorazowe są oznaczane jako materiały promocyjne i płatne na podstawie rachunku w terminie 7 dni.</li>
-        <li>Jednocześnie wyświetlane są najwyżej trzy Oferty promowane. Jeśli Abonament Premium lub Partner wykupi więcej Agencji, ich kolejność na górze listy zmienia się rotacyjnie.</li>
+        <li>Jednocześnie wyświetlane są najwyżej trzy Oferty promowane. Jeśli Abonament Premium wykupi więcej Agencji, ich kolejność na górze listy zmienia się rotacyjnie.</li>
         <li>Usługodawca nie gwarantuje określonej liczby wyświetleń, kliknięć ani zgłoszeń kandydatów.</li>
       </ol>
 
       <h2>§ 3. Zasady neutralności</h2>
       <ol>
-        <li>Opłaty nie wpływają na prezentowane stawki i warunki pracy, na treść ani ocenę opinii, ani na kolejność ofert. Wyjątkiem jest oznaczona Oferta promowana, o której mowa w § 2 ust. 3 i 4.</li>
+        <li>Opłaty nie wpływają na prezentowane stawki i warunki pracy, na treść ani ocenę opinii, ani na kolejność ofert. Wyjątkiem jest oznaczona Oferta promowana, o której mowa w § 2 ust. 3.</li>
         <li>Usługodawca nie usuwa ani nie zmienia opinii zgodnych z <Link href="/regulamin">regulaminem Serwisu</Link> na prośbę Agencji, niezależnie od wykupionego pakietu.</li>
         <li>Oferty promowane i posty na Facebooku są zawsze wyraźnie oznaczone jako materiały promocyjne.</li>
         <li>Usługodawca nie jest związany z żadną agencją. Do listopada 2026 r. Usługodawca pełnił funkcję dyrektora oddziału Antczak Care. Gdyby w przyszłości Usługodawca był związany z którąś agencją, ta agencja zostanie oznaczona w Serwisie i będzie korzystać z usług według tego samego regulaminu i cennika.</li>
@@ -53,14 +51,14 @@ export default function AgencyTermsPage() {
 
       <h2>§ 5. Okres próbny i cena założycielska</h2>
       <ol>
-        <li>Pierwsze 10 Agencji, które zamówią Abonament, otrzymuje 30 dni korzystania z wybranego pakietu bez opłat.</li>
+        <li>Pierwsze 20 Agencji, które zamówią Abonament, otrzymuje 30 dni korzystania z wybranego pakietu bez opłat.</li>
         <li>Najpóźniej 7 dni przed końcem okresu próbnego Usługodawca przypomina e-mailem o jego zakończeniu. Jeśli Agencja nie zrezygnuje przed końcem okresu próbnego, Abonament staje się płatny od następnego dnia.</li>
-        <li>Pierwszym 10 Agencjom przysługuje cena założycielska, niższa o 30% od ceny regularnej. Cena założycielska obowiązuje przez pierwsze 12 Okresów rozliczeniowych płatnego Abonamentu, o ile Abonament trwa bez przerwy. Po tym czasie obowiązuje aktualna cena regularna. Po rezygnacji i ponownym zamówieniu obowiązuje cena aktualna w dniu zamówienia.</li>
+        <li>Pierwszym 20 Agencjom przysługuje cena założycielska, niższa o 30% od ceny regularnej. Cena założycielska obowiązuje przez pierwsze 12 Okresów rozliczeniowych płatnego Abonamentu, o ile Abonament trwa bez przerwy. Po tym czasie obowiązuje aktualna cena regularna. Po rezygnacji i ponownym zamówieniu obowiązuje cena aktualna w dniu zamówienia.</li>
       </ol>
 
       <h2>§ 6. Ceny i płatności</h2>
       <ol>
-        <li>Ceny regularne wynoszą: Standard 299 zł, Premium 699 zł, Partner 1490 zł za Okres rozliczeniowy. Cena założycielska wynosi odpowiednio 209 zł, 489 zł i 1040 zł.</li>
+        <li>Ceny regularne wynoszą: Standard 199 zł, Premium 449 zł za Okres rozliczeniowy. Cena założycielska wynosi odpowiednio 139 zł i 314 zł.</li>
         <li>Usługodawca nie jest czynnym podatnikiem VAT. Podane ceny są cenami końcowymi.</li>
         <li>Abonament jest płatny z góry za każdy Okres rozliczeniowy, przelewem na rachunek bankowy wskazany przez Usługodawcę, w terminie 7 dni od otrzymania rachunku. Usługodawca wystawia rachunek i wysyła go e-mailem.</li>
         <li>Przy płatności za 12 miesięcy z góry Agencja płaci za 10 miesięcy.</li>

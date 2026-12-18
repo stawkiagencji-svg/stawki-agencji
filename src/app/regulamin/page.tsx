@@ -42,7 +42,7 @@ export default function TermsPage() {
 
       <h2>§ 6. Oferty promowane</h2>
       <p>
-        Agencje mogą zamówić płatny pakiet (Standard, Premium lub Partner) przez formularz na stronie „Cennik” albo e-mailem.
+        Agencje mogą zamówić płatny pakiet (Standard lub Premium) przez formularz na stronie „Cennik” albo e-mailem.
         Zakres pakietów, ceny, płatności i rezygnację określa „Regulamin usług dla agencji”. Oferty promowane są
         wyświetlane na początku listy i zawsze oznaczone etykietą „Oferta promowana”. Opłata nie wpływa na prezentowane
         stawki, warunki ani opinie. Zasady kolejności opisuje strona „Jak tworzymy ranking”.
