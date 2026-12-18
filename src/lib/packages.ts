@@ -9,6 +9,7 @@ export const PACKAGES = {
       "Logo agencji przy ofercie",
       "Przycisk „Aplikuj” do Twojego formularza",
       "Znaczek „Dane potwierdzone przez agencję”",
+      "Do 5 aktywnych zleceń w zakładce „Zlecenia”",
       "Zmiany danych wprowadzamy w 48 h",
     ],
   },
@@ -19,6 +20,7 @@ export const PACKAGES = {
     features: [
       "Wszystko z pakietu Standard",
       "Oferta promowana na górze listy",
+      "Zlecenia bez limitu, wyróżnione na górze zakładki „Zlecenia”",
       "Post o agencji na naszym Facebooku 1× w miesiącu",
       "Odpowiedzi agencji pod opiniami",
       "Zmiany danych w 24 h",
@@ -27,7 +29,19 @@ export const PACKAGES = {
 } as const;
 export type PackageKey = keyof typeof PACKAGES;
 
-export const FREE_FEATURES = ["Agencja na liście i w porównaniu", "Opinie opiekunek", "Dane sprawdzane przez nas co 1–2 miesiące"];
+export const FREE_FEATURES = [
+  "Agencja na liście i w porównaniu", "Opinie opiekunek", "Dane sprawdzane przez nas co 1–2 miesiące",
+  "1 aktywne zlecenie w zakładce „Zlecenia”",
+];
+
+/** Pakiet agencji zapisany przy jej wpisie: decyduje o limicie zleceń. */
+export const PLANS = { free: "Podstawowy", standard: "Standard", premium: "Premium" } as const;
+export type PlanKey = keyof typeof PLANS;
+/** Ile zleceń agencja może mieć jednocześnie aktywnych; null = bez limitu. */
+export const JOB_LIMITS: Record<PlanKey, number | null> = { free: 1, standard: 5, premium: null };
+/** Ile dni zlecenie jest widoczne po publikacji albo przedłużeniu. */
+export const JOB_DAYS = 30;
+export const isPlan = (p: string): p is PlanKey => p in PLANS;
 export const FOUNDER_SLOTS = 20;
 export const FOUNDER_MONTHS = 12;
 export const TRIAL_DAYS = 30;

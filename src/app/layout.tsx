@@ -33,7 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <img src="/icons/icon-192.png" alt="" width={32} height={32} />
               <span>Stawki <b>Agencji</b></span>
             </Link>
-            <Link href="/cennik" className="brandbar-link">Dla agencji</Link>
+            <nav className="brandbar-nav" aria-label="Główne">
+              <Link href="/zlecenia" className="brandbar-link">Zlecenia</Link>
+              <Link href="/cennik" className="brandbar-link">Dla agencji</Link>
+            </nav>
           </div>
         </header>
         <div className="wrap">
@@ -42,6 +45,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site">
           <div className="site-in">
             <nav aria-label="Informacje">
+              <Link href="/zlecenia">Zlecenia</Link>
+              <Link href="/dodaj-zlecenie">Dodaj zlecenie</Link>
               <Link href="/zglos-agencje">Zgłoś agencję</Link>
               <Link href="/cennik">Cennik dla agencji</Link>
               <Link href="/jak-tworzymy-ranking">Jak tworzymy ranking</Link>

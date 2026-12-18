@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <article className="prose">
       <h1>Polityka prywatności</h1>
-      <p className="note">Obowiązuje od 4 grudnia 2026 r.</p>
+      <p className="note">Obowiązuje od 18 grudnia 2026 r.</p>
 
       <h2>Administrator danych</h2>
       <p>
@@ -68,7 +68,13 @@ export default function PrivacyPage() {
         <li>
           <b>Aplikowanie do agencji.</b> Przycisk „Aplikuj na stronie agencji” otwiera stronę agencji. Dane wpisane
           w jej formularzu otrzymuje wyłącznie agencja, która jest ich administratorem. My ich nie widzimy. Liczymy tylko,
-          ile razy kliknięto przycisk przy danej agencji w danym miesiącu (sama liczba, bez danych osobowych i adresu IP).
+          ile razy kliknięto przycisk przy danej agencji lub danym zleceniu w danym miesiącu (sama liczba, bez danych osobowych i adresu IP).
+        </li>
+        <li>
+          <b>Dodawanie zleceń przez agencje.</b> Formularz „Dodaj zlecenie” wymaga adresu e-mail agencji. Używamy go wyłącznie
+          do kontaktu w sprawie zlecenia i nie publikujemy go. Podstawa: zgoda (art. 6 ust. 1 lit. a RODO) oraz prawnie
+          uzasadniony interes (art. 6 ust. 1 lit. f RODO). Adres przechowujemy do usunięcia zlecenia, najdłużej 2 lata.
+          Dane kontaktowe do rekrutacji, które agencja sama wpisze w treści zlecenia, są publiczne.
         </li>
         <li>
           <b>Dane agencji.</b> Przy ofertach prezentujemy publicznie dostępne informacje o agencjach (nazwa, strona
