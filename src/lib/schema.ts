@@ -161,4 +161,19 @@ CREATE TABLE IF NOT EXISTS job_clicks (
 );
 CREATE TABLE IF NOT EXISTS ads (id SERIAL PRIMARY KEY, offer_id INTEGER NOT NULL REFERENCES offers(id) ON DELETE CASCADE, headline TEXT NOT NULL, body TEXT NOT NULL DEFAULT '', cta TEXT NOT NULL DEFAULT '', url TEXT NOT NULL DEFAULT '', theme TEXT NOT NULL DEFAULT 'navy', image BYTEA, image_type TEXT NOT NULL DEFAULT '', on_home BOOLEAN NOT NULL DEFAULT TRUE, on_jobs BOOLEAN NOT NULL DEFAULT TRUE, starts_on DATE, ends_on DATE, published BOOLEAN NOT NULL DEFAULT FALSE, notes TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS ad_stats (ad_id INTEGER NOT NULL REFERENCES ads(id) ON DELETE CASCADE, month TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0, clicks INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (ad_id, month));
+-- Lista chętnych opiekunek (zapis przed uruchomieniem profili). Bez danych o zdrowiu.
+CREATE TABLE IF NOT EXISTS waitlist (
+  id          SERIAL PRIMARY KEY,
+  name        TEXT NOT NULL,
+  phone       TEXT NOT NULL DEFAULT '',
+  email       TEXT NOT NULL DEFAULT '',
+  german      TEXT NOT NULL DEFAULT '',
+  experience  TEXT NOT NULL DEFAULT '',
+  available   TEXT NOT NULL DEFAULT '',
+  note        TEXT NOT NULL DEFAULT '',
+  source      TEXT NOT NULL DEFAULT '',
+  contacted   BOOLEAN NOT NULL DEFAULT FALSE,
+  ip_hash     TEXT,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 `;

@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <article className="prose">
       <h1>Polityka prywatności</h1>
-      <p className="note">Obowiązuje od 18 grudnia 2026 r.</p>
+      <p className="note">Obowiązuje od 29 grudnia 2026 r.</p>
 
       <h2>Administrator danych</h2>
       <p>
@@ -44,6 +44,13 @@ export default function PrivacyPage() {
           Dane zgłaszającego nigdy nie są publikowane.
         </li>
         <li>
+          <b>Lista opiekunek.</b> Jeśli zapiszesz się na listę na stronie „Lista opiekunek”, przetwarzamy Twoje imię,
+          telefon lub e-mail oraz – jeśli je podasz – poziom niemieckiego, doświadczenie, termin wyjazdu i uwagi.
+          Używamy ich wyłącznie, żeby poinformować Cię o uruchomieniu profili opiekunek. Podstawa: Twoja zgoda
+          (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać, pisząc na {owner.email}. Nie przekazujemy
+          tych danych agencjom bez Twojej osobnej zgody. Dane usuwamy po wycofaniu zgody, a najpóźniej po 12 miesiącach od zapisu.
+        </li>
+        <li>
           <b>Zamówienie pakietu dla agencji.</b> Przetwarzamy dane podane w formularzu na stronie „Cennik”: nazwę agencji
           i firmy, NIP, adres, imię i nazwisko, e-mail i telefon osoby do kontaktu oraz uwagi. Służą do zawarcia i
           wykonania umowy (art. 6 ust. 1 lit. b RODO) oraz rozliczeń wymaganych przepisami (art. 6 ust. 1 lit. c RODO).
@@ -56,7 +63,7 @@ export default function PrivacyPage() {
           czasu Twojej prośby o usunięcie. Nie wpisuj w opinii danych, po których można Cię rozpoznać, jeśli tego nie chcesz.
         </li>
         <li>
-          <b>Ochrona przed spamem.</b> Przy wysyłce formularza lub opinii zapisujemy zaszyfrowany skrót adresu IP (nie sam
+          <b>Ochrona przed spamem.</b> Przy wysyłce formularza, opinii lub zapisu na listę zapisujemy zaszyfrowany skrót adresu IP (nie sam
           adres), żeby ograniczyć liczbę zgłoszeń i opinii z jednego urządzenia. Skrót usuwamy po 30 dniach. Podstawa: prawnie
           uzasadniony interes (art. 6 ust. 1 lit. f RODO).
         </li>
