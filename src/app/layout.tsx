@@ -48,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/zlecenia">Zlecenia</Link>
               <Link href="/dodaj-zlecenie">Dodaj zlecenie</Link>
               <Link href="/zglos-agencje">Zgłoś agencję</Link>
+              <Link href="/lista-opiekunek">Lista opiekunek</Link>
               <Link href="/cennik">Cennik dla agencji</Link>
               <Link href="/jak-tworzymy-ranking">Jak tworzymy ranking</Link>
               <Link href="/regulamin">Regulamin</Link>

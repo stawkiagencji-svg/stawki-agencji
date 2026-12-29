@@ -148,6 +148,7 @@ export default function Comparator({ offers, reviews, jobCounts = {}, ad }: {
           <div className="cta">
             <a className="btn" href="/zglos-agencje">Zgłoś agencję</a>
             <span>Znasz agencję, której tu brakuje?</span>
+            <span className="cta-agency">Opiekunko, wkrótce własny profil: <a href="/lista-opiekunek">zapisz się na listę</a></span>
             <span className="cta-agency">Dla agencji: <a href="/cennik">pakiety i ceny</a></span>
           </div>
         </div>

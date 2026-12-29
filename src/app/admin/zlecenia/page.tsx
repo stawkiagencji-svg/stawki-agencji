@@ -32,6 +32,7 @@ export default async function AdminJobsPage({ searchParams }: { searchParams: Pr
         <div style={{ display: "flex", gap: 10 }}>
           <Link className="btn" href="/admin">Oferty agencji</Link>
           <Link className="btn" href="/admin/reklamy">Reklamy</Link>
+          <Link className="btn" href="/admin/lista-opiekunek">Lista opiekunek</Link>
           <Link className="btn" href="/zlecenia">Zobacz zlecenia</Link>
         </div>
       </div>
