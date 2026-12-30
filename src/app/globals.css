@@ -180,6 +180,9 @@ footer.site p { margin: 12px 0 0; }
 /* Formularz „Zgłoś agencję” */
 .submitpage { max-width: 820px; }
 .submitpage .lede { margin-bottom: 22px; }
+.pickgrid { list-style: none; padding: 0; margin: 0 0 26px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.pickgrid a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-weight: 600; text-decoration: none; }
+.pickgrid a:hover { border-color: var(--accent); }
 .submitform { display: grid; gap: 26px; }
 .submitform fieldset.form { margin-top: 0; }
 .submitform legend { font: 800 18px var(--display); margin-bottom: 4px; }
