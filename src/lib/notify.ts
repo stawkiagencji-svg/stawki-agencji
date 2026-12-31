@@ -14,6 +14,23 @@ const transport = user && pass
   })
   : null;
 
+export const mailEnabled = transport !== null;
+
+/** Wysyła wiadomość do opiekunki albo agencji. Zwraca false, gdy się nie udało (nie rzuca błędu). */
+export async function sendMail(recipient: string, subject: string, text: string): Promise<boolean> {
+  if (!transport) return false;
+  try {
+    await transport.sendMail({
+      from: `Stawki Agencji <${user}>`, to: { name: "", address: recipient }, subject,
+      text: `${text}\n\nStawki Agencji\nhttps://stawkiagencji.pl`,
+    });
+    return true;
+  } catch (e) {
+    console.error("Nie udało się wysłać wiadomości:", (e as Error).message);
+    return false;
+  }
+}
+
 /** Wysyła powiadomienie. Nigdy nie rzuca błędu: zamówienie jest już zapisane w bazie, mail to tylko dodatek. */
 export async function notify(subject: string, lines: [string, string | undefined][], replyTo?: string): Promise<void> {
   if (!transport) return;

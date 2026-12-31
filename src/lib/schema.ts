@@ -176,4 +176,51 @@ CREATE TABLE IF NOT EXISTS waitlist (
   ip_hash     TEXT,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Proste ustawienia serwisu zmieniane w panelu (np. włączenie profili opiekunek).
+CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+-- Profile opiekunek. Publiczne są tylko: niemiecki, doświadczenie, termin wyjazdu i prawo jazdy.
+-- Imię, telefon, e-mail, opis i CV widzi wyłącznie agencja z pakietem, której opiekunka na to pozwoliła.
+CREATE TABLE IF NOT EXISTS carers (
+  id             SERIAL PRIMARY KEY,
+  name           TEXT NOT NULL,
+  phone          TEXT NOT NULL,
+  email          TEXT NOT NULL,
+  german         TEXT NOT NULL,
+  experience     TEXT NOT NULL,
+  available_from TEXT NOT NULL DEFAULT '',
+  driving        BOOLEAN NOT NULL DEFAULT FALSE,
+  about          TEXT NOT NULL DEFAULT '',
+  cv             BYTEA,
+  cv_type        TEXT NOT NULL DEFAULT '',
+  confirmed      BOOLEAN NOT NULL DEFAULT FALSE,
+  visible        BOOLEAN NOT NULL DEFAULT FALSE,
+  blocked        BOOLEAN NOT NULL DEFAULT FALSE,
+  link_key       TEXT NOT NULL,
+  link_sent_at   TIMESTAMPTZ,
+  consent_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip_hash        TEXT,
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at     TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS carers_email_idx ON carers (lower(email));
+-- Dostęp agencji do panelu: jeden adres e-mail na agencję, wpisywany przez właściciela serwisu.
+CREATE TABLE IF NOT EXISTS agency_access (
+  offer_id     INTEGER PRIMARY KEY REFERENCES offers(id) ON DELETE CASCADE,
+  email        TEXT NOT NULL,
+  link_key     TEXT NOT NULL,
+  link_sent_at TIMESTAMPTZ
+);
+CREATE UNIQUE INDEX IF NOT EXISTS agency_access_email_idx ON agency_access (lower(email));
+-- Prośby agencji o kontakt: pending → accepted / declined. Decyduje opiekunka i może zmienić zdanie.
+CREATE TABLE IF NOT EXISTS contact_requests (
+  id         SERIAL PRIMARY KEY,
+  carer_id   INTEGER NOT NULL REFERENCES carers(id) ON DELETE CASCADE,
+  offer_id   INTEGER NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
+  message    TEXT NOT NULL DEFAULT '',
+  status     TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'declined')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  decided_at TIMESTAMPTZ,
+  UNIQUE (carer_id, offer_id)
+);
+CREATE INDEX IF NOT EXISTS contact_requests_offer_idx ON contact_requests (offer_id, created_at);
 `;

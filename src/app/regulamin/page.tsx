@@ -7,7 +7,7 @@ export default function TermsPage() {
   return (
     <article className="prose">
       <h1>Regulamin serwisu</h1>
-      <p className="note">Obowiązuje od 18 grudnia 2026 r. Poprzednia wersja obowiązywała od 10 listopada 2026 r.</p>
+      <p className="note">Obowiązuje od 15 stycznia 2027 r. Poprzednia wersja obowiązywała od 18 grudnia 2026 r.</p>
 
       <h2>§ 1. Usługodawca</h2>
       <p>
@@ -20,9 +20,11 @@ export default function TermsPage() {
         <li>Serwis prezentuje informacje o ofertach agencji delegujących opiekunów osób starszych do pracy w Niemczech: formie umowy, orientacyjnym wynagrodzeniu, długości turnusu i innych warunkach.</li>
         <li>Informacje pochodzą z publicznych ogłoszeń agencji, od samych agencji oraz od użytkowników. Przy każdej ofercie podajemy datę weryfikacji i, jeśli to możliwe, źródło.</li>
         <li>Dane mają charakter informacyjny. Nie są ofertą pracy ani ofertą w rozumieniu Kodeksu cywilnego. Usługodawca nie jest agencją pośrednictwa pracy i nie zawiera umów w imieniu agencji.</li>
-        <li>Korzystanie z serwisu przez opiekunki i opiekunów jest bezpłatne i nie wymaga rejestracji.</li>
+        <li>Korzystanie z serwisu przez opiekunki i opiekunów jest bezpłatne. Przeglądanie nie wymaga rejestracji.</li>
         <li>W zakładce „Zlecenia” agencje publikują opisy konkretnych zleceń. Treść zlecenia, w tym stawkę i warunki, podaje agencja i to ona za nią odpowiada. Usługodawca sprawdza zlecenia przed publikacją, ale nie gwarantuje, że zlecenie jest nadal dostępne.</li>
         <li>Przycisk „Aplikuj na stronie agencji” prowadzi do formularza na stronie agencji. Dane wpisane w tym formularzu trafiają bezpośrednio do agencji, na jej zasadach. Usługodawca ich nie otrzymuje.</li>
+        <li>Po uruchomieniu profili pełnoletnia opiekunka lub opiekun może założyć bezpłatny profil. Publicznie widoczny jest tylko skrót bez imienia i kontaktu. Agencja z płatnym pakietem może poprosić o kontakt, a imię, telefon, e-mail, opis i CV zobaczy dopiero po zgodzie właścicielki lub właściciela profilu. Zgodę można cofnąć, a profil ukryć lub usunąć w każdej chwili w zakładce „Mój profil”.</li>
+        <li>Profil zawiera prawdziwe dane osoby, która go zakłada. Usługodawca może zablokować profil fałszywy, cudzy albo naruszający prawo. Usługodawca nie wybiera kandydatów dla agencji, nie kieruje ich do pracy i nie gwarantuje otrzymania propozycji.</li>
       </ol>
 
       <h2>§ 3. Wymagania techniczne</h2>

@@ -39,10 +39,11 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <div className="eyebrow">Panel właściciela</div>
           <h1>Oferty agencji</h1>
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link className="btn" href="/admin/zlecenia">Zlecenia</Link>
           <Link className="btn" href="/admin/reklamy">Reklamy</Link>
           <Link className="btn" href="/admin/lista-opiekunek">Lista opiekunek</Link>
+          <Link className="btn" href="/admin/profile">Profile opiekunek</Link>
           <Link className="btn" href="/">Zobacz stronę</Link>
           <form action={logout}><button type="submit" className="ghost">Wyloguj</button></form>
         </div>
