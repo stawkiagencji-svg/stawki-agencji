@@ -23,7 +23,6 @@ export const PACKAGES = {
       "Reklama agencji na naszej stronie – baner przygotowany przez nas",
       "Zlecenia bez limitu, wyróżnione na górze zakładki „Zlecenia”",
       "Post o agencji na naszym Facebooku 1× w miesiącu",
-      "Odpowiedzi agencji pod opiniami",
       "Zmiany danych w 24 h",
     ],
   },
@@ -31,7 +30,7 @@ export const PACKAGES = {
 export type PackageKey = keyof typeof PACKAGES;
 
 export const FREE_FEATURES = [
-  "Agencja na liście i w porównaniu", "Opinie opiekunek", "Dane sprawdzane przez nas co 1–2 miesiące",
+  "Agencja na liście i w porównaniu", "Opinie opiekunek", "Odpowiedzi agencji pod opiniami", "Dane sprawdzane przez nas co 1–2 miesiące",
   "1 aktywne zlecenie w zakładce „Zlecenia”",
 ];
 

@@ -12,7 +12,7 @@ export default function AgencyTermsPage() {
     <article className="prose">
       <div className="eyebrow">Dla agencji</div>
       <h1>Regulamin usług dla agencji</h1>
-      <p className="note">Obowiązuje od 18 grudnia 2026 r. Poprzednia wersja obowiązywała od 27 listopada 2026 r.</p>
+      <p className="note">Obowiązuje od 15 stycznia 2027 r. Poprzednia wersja obowiązywała od 18 grudnia 2026 r.</p>
 
       <h2>§ 1. Definicje</h2>
       <ol>
@@ -26,9 +26,9 @@ export default function AgencyTermsPage() {
 
       <h2>§ 2. Zakres usług</h2>
       <ol>
-        <li><b>Pakiet Podstawowy (bezpłatny)</b> obejmuje: prezentację Agencji na liście i w porównaniu ofert, możliwość dodawania opinii przez opiekunów oraz aktualizację danych przez Usługodawcę co 1–2 miesiące na podstawie publicznych ogłoszeń Agencji lub informacji od Agencji.</li>
+        <li><b>Pakiet Podstawowy (bezpłatny)</b> obejmuje: prezentację Agencji na liście i w porównaniu ofert, możliwość dodawania opinii przez opiekunów, publikowanie odpowiedzi Agencji pod opiniami (Agencja przesyła odpowiedź na adres {owner.email}) oraz aktualizację danych przez Usługodawcę co 1–2 miesiące na podstawie publicznych ogłoszeń Agencji lub informacji od Agencji.</li>
         <li><b>Abonament Standard</b> obejmuje dodatkowo: logo Agencji przy ofercie, przycisk „Aplikuj na stronie agencji” prowadzący do formularza wskazanego przez Agencję, oznaczenie „Dane potwierdzone przez agencję” z datą potwierdzenia oraz wprowadzanie zmian danych zgłoszonych przez Agencję w ciągu 48 godzin w dni robocze.</li>
-        <li><b>Abonament Premium</b> obejmuje wszystko z pakietu Standard oraz: wyświetlanie oferty jako „Oferta promowana” na początku listy, jeden post o Agencji na profilu Serwisu na Facebooku w każdym Okresie rozliczeniowym, publikowanie odpowiedzi Agencji pod opiniami oraz wprowadzanie zmian danych w ciągu 24 godzin w dni robocze.</li>
+        <li><b>Abonament Premium</b> obejmuje wszystko z pakietu Standard oraz: wyświetlanie oferty jako „Oferta promowana” na początku listy, jeden post o Agencji na profilu Serwisu na Facebooku w każdym Okresie rozliczeniowym oraz wprowadzanie zmian danych w ciągu 24 godzin w dni robocze.</li>
         <li><b>Zlecenia.</b> Agencja może publikować opisy zleceń (ofert pracy) w zakładce „Zlecenia” i przy swoim wpisie: w Pakiecie Podstawowym 1 aktywne zlecenie, w Abonamencie Standard do 5 aktywnych zleceń, w Abonamencie Premium bez limitu, z wyróżnieniem na górze zakładki. Zlecenie jest widoczne przez 30 dni od publikacji i może zostać przedłużone. Usługodawca sprawdza zlecenie przed publikacją i może odmówić publikacji albo usunąć zlecenie nieaktualne, nieprawdziwe, niezgodne z prawem lub z tym regulaminem. Za treść zlecenia, w tym podaną stawkę i warunki, odpowiada Agencja. Przycisk „Aplikuj” przy zleceniu prowadzi do formularza lub strony wskazanej przez Agencję; Usługodawca nie przyjmuje zgłoszeń kandydatów.</li>
         <li><b>Reklama na stronie</b> (w Abonamencie Premium): Usługodawca przygotowuje baner reklamowy Agencji (hasło, krótki tekst, logo, zdjęcie i przycisk z linkiem wskazanym przez Agencję) na podstawie informacji i materiałów od Agencji i przesyła jego podgląd do akceptacji. Baner jest wyświetlany na stronie głównej Serwisu na liście agencji oraz w zakładce „Zlecenia”, zawsze z oznaczeniem „Reklama”. Gdy aktywnych banerów jest kilka, wyświetlają się na zmianę. Agencja może zmienić treść banera raz w Okresie rozliczeniowym. Na życzenie Agencja otrzymuje miesięczne zestawienie wyświetleń i kliknięć.</li>
         <li>Agencja oświadcza, że ma prawa do przekazanych materiałów (w szczególności logo i zdjęć), a treści reklamy są prawdziwe i zgodne z prawem. Usługodawca może odmówić publikacji materiałów, które tych warunków nie spełniają, wprowadzają opiekunów w błąd albo dotyczą warunków innych niż oferowane przez Agencję.</li>
