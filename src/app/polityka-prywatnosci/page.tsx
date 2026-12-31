@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <article className="prose">
       <h1>Polityka prywatności</h1>
-      <p className="note">Obowiązuje od 29 grudnia 2026 r.</p>
+      <p className="note">Obowiązuje od 15 stycznia 2027 r. Poprzednia wersja obowiązywała od 29 grudnia 2026 r.</p>
 
       <h2>Administrator danych</h2>
       <p>
@@ -17,7 +17,7 @@ export default function PrivacyPage() {
 
       <h2>Jakie dane przetwarzamy</h2>
       <p>
-        Serwis nie wymaga rejestracji i nie zbiera danych osobowych użytkowników przeglądających oferty. Nie używamy
+        Przeglądanie serwisu nie wymaga rejestracji i nie zbiera danych osobowych użytkowników przeglądających oferty. Nie używamy
         narzędzi reklamowych. Do liczenia odwiedzin używamy wyłącznie anonimowej statystyki opisanej poniżej. Dane
         osobowe przetwarzamy tylko w sytuacjach opisanych poniżej.
       </p>
@@ -49,6 +49,21 @@ export default function PrivacyPage() {
           Używamy ich wyłącznie, żeby poinformować Cię o uruchomieniu profili opiekunek. Podstawa: Twoja zgoda
           (art. 6 ust. 1 lit. a RODO), którą możesz w każdej chwili wycofać, pisząc na {owner.email}. Nie przekazujemy
           tych danych agencjom bez Twojej osobnej zgody. Dane usuwamy po wycofaniu zgody, a najpóźniej po 12 miesiącach od zapisu.
+        </li>
+        <li>
+          <b>Profil opiekunki</b> (od uruchomienia profili w serwisie). Jeśli założysz profil, przetwarzamy Twoje imię, telefon, e-mail,
+          poziom niemieckiego, doświadczenie, termin wyjazdu, informację o prawie jazdy oraz – jeśli je dodasz – opis i CV.
+          Publicznie pokazujemy tylko skrót: numer profilu, niemiecki, doświadczenie, termin i prawo jazdy. Imię, telefon, e-mail, opis
+          i CV udostępniamy wyłącznie agencji, na którą zgodzisz się osobno po jej prośbie. Podstawa: Twoja zgoda
+          (art. 6 ust. 1 lit. a RODO). Możesz ją wycofać w każdej chwili w zakładce „Mój profil”: dla jednej agencji albo usuwając
+          cały profil. Wycofanie nie wpływa na zgodność z prawem wcześniejszego udostępnienia. Agencja, która otrzymała dane, jest ich osobnym
+          administratorem; o wycofaniu zgody zawiadamiamy ją e-mailem. Profil bez potwierdzenia usuwamy po 7 dniach, a profil nieaktualizowany
+          po 12 miesiącach. Podanie danych jest dobrowolne. Nie wpisuj informacji o zdrowiu ani numeru PESEL.
+        </li>
+        <li>
+          <b>Panel agencji.</b> Przetwarzamy e-mail agencji, na który wysyłamy link do panelu, oraz historię jej próśb o kontakt. Podstawa:
+          wykonanie umowy i prawnie uzasadniony interes (art. 6 ust. 1 lit. b i f RODO). Dane usuwamy po odebraniu dostępu lub usunięciu agencji
+          z serwisu, a prośby także razem z profilem opiekunki.
         </li>
         <li>
           <b>Zamówienie pakietu dla agencji.</b> Przetwarzamy dane podane w formularzu na stronie „Cennik”: nazwę agencji
@@ -95,13 +110,13 @@ export default function PrivacyPage() {
       <p>
         Serwis zapisuje w pamięci Twojej przeglądarki (localStorage) wybrane filtry, żeby przywrócić je przy następnej
         wizycie. Te dane zostają na Twoim urządzeniu i nie są wysyłane na serwer. Możesz je usunąć, czyszcząc dane
-        strony w przeglądarce. Serwis nie używa plików cookie wobec użytkowników, również do statystyki odwiedzin. Jeden techniczny plik cookie służy
-        wyłącznie do logowania administratora.
+        strony w przeglądarce. Nie używamy plików cookie do reklam ani statystyki. Techniczne pliki cookie służą wyłącznie do
+        zalogowania: opiekunki do jej profilu i agencji do jej panelu (30 dni) oraz administratora (8 godzin).
       </p>
 
       <h2>Odbiorcy danych</h2>
       <p>
-        Dane techniczne przetwarza dostawca hostingu (Vercel Inc.) oraz dostawca bazy danych (Neon). Mogą one przetwarzać
+        Dane techniczne przetwarza dostawca hostingu (Vercel Inc.) oraz dostawca bazy danych (Neon). Wiadomości e-mail wysyłamy przez Gmail (Google). Mogą one przetwarzać
         dane poza Europejskim Obszarem Gospodarczym, w tym w USA, na podstawie decyzji Komisji Europejskiej w sprawie
         Ramowego porozumienia w zakresie ochrony danych UE–USA lub standardowych klauzul umownych.
       </p>

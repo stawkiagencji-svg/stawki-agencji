@@ -29,10 +29,11 @@ export default async function AdminJobsPage({ searchParams }: { searchParams: Pr
           <div className="eyebrow">Panel właściciela</div>
           <h1>Zlecenia agencji</h1>
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
           <Link className="btn" href="/admin">Oferty agencji</Link>
           <Link className="btn" href="/admin/reklamy">Reklamy</Link>
           <Link className="btn" href="/admin/lista-opiekunek">Lista opiekunek</Link>
+          <Link className="btn" href="/admin/profile">Profile opiekunek</Link>
           <Link className="btn" href="/zlecenia">Zobacz zlecenia</Link>
         </div>
       </div>
@@ -83,7 +84,7 @@ export default async function AdminJobsPage({ searchParams }: { searchParams: Pr
 
       <h2 style={{ margin: "32px 0 8px" }}>Pakiety agencji</h2>
       <p className="note" style={{ marginBottom: 12 }}>
-        Pakiet decyduje o limicie zleceń: Podstawowy 1, Standard 5, Premium bez limitu. Ustaw go, gdy aktywujesz zamówienie.
+        Pakiet decyduje o limicie zleceń (Podstawowy 1, Standard 5, Premium bez limitu) i próśb o kontakt z opiekunkami (Podstawowy brak, Standard 10 miesięcznie, Premium bez limitu). Ustaw go, gdy aktywujesz zamówienie.
       </p>
       <div className="admintable panel">
         <table>

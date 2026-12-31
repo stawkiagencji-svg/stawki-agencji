@@ -34,7 +34,17 @@ Ostatnia aktualizacja: 2026-11-02
 - [x] Pakiety dla agencji – funkcje: logo wgrywane w panelu, znaczek „Dane potwierdzone przez agencję” z datą, odpowiedzi agencji pod opiniami (15.11.2026)
 - [x] Testy w przeglądarce: filtry, porównanie, logowanie, dodawanie/edycja/usuwanie, tryb offline, telefon, tryb ciemny
 
+- [x] Profile opiekunek (31.12.2026), domyślnie **wyłączone**; włącza się je w panelu: `/admin/profile`
+  - `/profil-opiekunki` (zakładanie), `/moj-profil` (edycja, CV, zgody), `/opiekunki` (skróty), `/panel-agencji` (prośby, kontakt, CV)
+  - Wejście linkiem z e-maila, bez hasła. Agencja widzi kontakt tylko z pakietem i po zgodzie opiekunki; limit: Standard 10 próśb/mies., Premium bez limitu
+
 ## Do zrobienia
+
+### Zanim włączysz profile
+- [ ] Sprawdzić, że działa wysyłka e-maili (NOTIFY_GMAIL_USER, NOTIFY_GMAIL_APP_PASSWORD na Vercelu)
+- [ ] Zapytać wojewódzki urząd pracy, czy płatny dostęp do profili wymaga wpisu do KRAZ
+- [ ] Uprzedzić agencje z abonamentem o zmianie regulaminu (min. 14 dni wcześniej)
+- [ ] Powiadomić opiekunki z listy zapisów, że mogą założyć profil
 
 Decyzje: konto osobiste (bez firmy), hosting Vercel + Neon. Kolejność kroków jak w `WDROZENIE.md`.
 

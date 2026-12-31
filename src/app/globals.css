@@ -348,3 +348,26 @@ header.top .disclosure { background: rgba(255,255,255,.1); color: #fde7bf; }
   .adimg { min-height: 0; aspect-ratio: 1.9; height: auto; }
   .adhead { font-size: 20px; }
 }
+
+/* Profile opiekunek, panel opiekunki i panel agencji */
+.steps { margin: 0 0 18px; padding-left: 22px; display: grid; gap: 6px; max-width: 65ch; }
+.carerpage { display: grid; gap: 22px; }
+.carerpage .adminbar { margin-bottom: 0; }
+.carerpage h2, .requests h2 { font-size: 20px; margin: 0 0 8px; }
+.carerpage h3 { font-size: 17px; margin: 0; }
+.carerchips { list-style: none; padding: 0; margin: 10px 0 12px; }
+.requests { display: grid; gap: 12px; margin: 10px 0 14px; }
+.requests .waiting { border: 2px solid var(--accent); }
+.reqhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.reqmsg { white-space: pre-line; margin: 10px 0; overflow-wrap: anywhere; }
+.linkform { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; margin: 12px 0; }
+.linkform label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; flex: 1 1 240px; min-width: 0; }
+.linkform input[type=file] { max-width: 100%; }
+.carerfilters { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin: 14px 0; }
+.carerfilters label:not(.chk) { display: grid; gap: 4px; font-size: 14px; font-weight: 600; flex: 1 1 180px; }
+.carerfilters .chk { padding-bottom: 9px; }
+.agencyinfo { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ask-contact summary { display: inline-block; cursor: pointer; list-style: none; }
+.ask-contact summary::-webkit-details-marker { display: none; }
+.ask-contact form { margin-top: 12px; }
+.ask-contact label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }

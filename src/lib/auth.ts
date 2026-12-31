@@ -17,7 +17,7 @@ function secret(): string {
 
 export const sign = (payload: string) => createHmac("sha256", secret()).update(payload).digest("hex");
 
-function safeEqual(a: string, b: string): boolean {
+export function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(a), bb = Buffer.from(b);
   return ab.length === bb.length && timingSafeEqual(ab, bb);
 }

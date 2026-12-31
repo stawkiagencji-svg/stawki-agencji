@@ -41,6 +41,14 @@ export type PlanKey = keyof typeof PLANS;
 export const JOB_LIMITS: Record<PlanKey, number | null> = { free: 1, standard: 5, premium: null };
 /** Ile dni zlecenie jest widoczne po publikacji albo przedłużeniu. */
 export const JOB_DAYS = 30;
+/** Ile próśb o kontakt z opiekunkami agencja może wysłać w miesiącu kalendarzowym; 0 = brak dostępu, null = bez limitu. */
+export const CONTACT_LIMITS: Record<PlanKey, number | null> = { free: 0, standard: 10, premium: null };
+/** Punkty cennika pokazywane dopiero po uruchomieniu profili opiekunek. */
+export const PROFILE_FEATURES: Record<PlanKey, string> = {
+  free: "Podgląd skrótów profili opiekunek",
+  standard: "Kontakt i CV opiekunek: do 10 próśb miesięcznie",
+  premium: "Kontakt i CV opiekunek: prośby bez limitu",
+};
 export const isPlan = (p: string): p is PlanKey => p in PLANS;
 export const FOUNDER_SLOTS = 20;
 export const FOUNDER_MONTHS = 12;

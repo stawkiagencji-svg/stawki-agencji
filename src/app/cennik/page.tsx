@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { sign } from "@/lib/auth";
-import { FOUNDER_MONTHS, FOUNDER_SLOTS, FREE_FEATURES, PACKAGES, TRIAL_DAYS, type PackageKey } from "@/lib/packages";
+import { FOUNDER_MONTHS, FOUNDER_SLOTS, FREE_FEATURES, PACKAGES, PROFILE_FEATURES, TRIAL_DAYS, type PackageKey } from "@/lib/packages";
+import { profilesEnabled } from "@/lib/settings";
 import { owner } from "@/lib/owner";
 import OrderForm from "./OrderForm";
 
@@ -13,6 +14,8 @@ export const dynamic = "force-dynamic";
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ pakiet?: string }> }) {
   const { pakiet } = await searchParams;
+  // Dostęp do profili pojawia się w cenniku dopiero po ich uruchomieniu.
+  const profiles = await profilesEnabled();
   // Podpisany czas wyświetlenia formularza – odsiewa boty, które wysyłają go natychmiast.
   const ts = String(Date.now());
   return (
@@ -29,7 +32,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
               <p className="price">0 zł</p>
               <p className="sub">zawsze bezpłatnie</p>
             </div>
-            <ul>{FREE_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+            <ul>{[...FREE_FEATURES, ...(profiles ? [PROFILE_FEATURES.free] : [])].map((f) => <li key={f}>{f}</li>)}</ul>
           </section>
           {(Object.keys(PACKAGES) as PackageKey[]).map((k) => (
             <section className={`plan${k === "premium" ? " best" : ""}`} key={k}>
@@ -39,7 +42,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
                 <p className="price">{PACKAGES[k].founder} zł <small>/ mies.</small></p>
                 <p className="sub">cena regularna <s>{PACKAGES[k].regular} zł</s></p>
               </div>
-              <ul>{PACKAGES[k].features.map((f) => <li key={f}>{f}</li>)}</ul>
+              <ul>{[...(profiles ? [PROFILE_FEATURES[k]] : []), ...PACKAGES[k].features].map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn primary" href={`?pakiet=${k}#zamow`}>Zamów {PACKAGES[k].name}</a>
             </section>
           ))}
